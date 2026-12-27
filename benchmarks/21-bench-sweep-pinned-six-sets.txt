@@ -1,0 +1,880 @@
+# BenchmarkWSSLE over every set (A, B, C, ALow, BLow, CLow) x n = 2, 4, .., 2048, and BenchmarkThresholdDecrypt; pinned.
+# relative-trace layout, aggregate from ct_H^(1), single-uniform flooding, 15 s untimed warm-up (set A, n = 2) before the first measurement
+# commit 8d9b2d9e (the run started with those changes uncommitted; the commit is that same tree)
+# go version go1.26.2 linux/amd64
+# cpu: INTEL(R) XEON(R) GOLD 6542Y
+# test binary built with go test -c, run as: taskset -c 8 wssle.test -test.run '^$' -test.bench ... ; benchmarks pin GOMAXPROCS(1)
+# core 8, hyperthread siblings 8,56, THP always [madvise] never
+# governor powersave, no_turbo 0
+# load average at start: 1.77 2.92 3.74; started 2026-09-22T21:15:30+09:00
+# part 1: -test.bench '^BenchmarkWSSLE$' -test.benchtime 1x -test.count 10
+goos: linux
+goarch: amd64
+pkg: github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw
+cpu: INTEL(R) XEON(R) GOLD 6542Y
+BenchmarkWSSLE/A/2_parties         	       1	 209549954 ns/op	  57601907 ns/aggregate	 108018063 ns/elect	  43927523 ns/register
+BenchmarkWSSLE/A/2_parties         	       1	 209017816 ns/op	  57029581 ns/aggregate	 108914373 ns/elect	  43071683 ns/register
+BenchmarkWSSLE/A/2_parties         	       1	 207853902 ns/op	  56917762 ns/aggregate	 107463286 ns/elect	  43470419 ns/register
+BenchmarkWSSLE/A/2_parties         	       1	 206655175 ns/op	  56900636 ns/aggregate	 107447553 ns/elect	  42304738 ns/register
+BenchmarkWSSLE/A/2_parties         	       1	 219378687 ns/op	  56888227 ns/aggregate	 120144321 ns/elect	  42340350 ns/register
+BenchmarkWSSLE/A/2_parties         	       1	 220433181 ns/op	  64486735 ns/aggregate	 109347252 ns/elect	  46596096 ns/register
+BenchmarkWSSLE/A/2_parties         	       1	 209358447 ns/op	  56954521 ns/aggregate	 107481756 ns/elect	  44919306 ns/register
+BenchmarkWSSLE/A/2_parties         	       1	 206461997 ns/op	  56792078 ns/aggregate	 107289892 ns/elect	  42377606 ns/register
+BenchmarkWSSLE/A/2_parties         	       1	 206529936 ns/op	  56912615 ns/aggregate	 107425827 ns/elect	  42188527 ns/register
+BenchmarkWSSLE/A/2_parties         	       1	 206723092 ns/op	  56972474 ns/aggregate	 107496042 ns/elect	  42252068 ns/register
+BenchmarkWSSLE/A/4_parties         	       1	 278751473 ns/op	 127651602 ns/aggregate	 108811521 ns/elect	  42284915 ns/register
+BenchmarkWSSLE/A/4_parties         	       1	 275653705 ns/op	 125509155 ns/aggregate	 107480999 ns/elect	  42660707 ns/register
+BenchmarkWSSLE/A/4_parties         	       1	 277869430 ns/op	 126746731 ns/aggregate	 107475124 ns/elect	  43644317 ns/register
+BenchmarkWSSLE/A/4_parties         	       1	 275723847 ns/op	 125475063 ns/aggregate	 107400774 ns/elect	  42845019 ns/register
+BenchmarkWSSLE/A/4_parties         	       1	 282262333 ns/op	 132245043 ns/aggregate	 107625147 ns/elect	  42389505 ns/register
+BenchmarkWSSLE/A/4_parties         	       1	 277934968 ns/op	 127558006 ns/aggregate	 107567987 ns/elect	  42806106 ns/register
+BenchmarkWSSLE/A/4_parties         	       1	 275637263 ns/op	 125532856 ns/aggregate	 107503595 ns/elect	  42597574 ns/register
+BenchmarkWSSLE/A/4_parties         	       1	 275305095 ns/op	 125445420 ns/aggregate	 107460851 ns/elect	  42396047 ns/register
+BenchmarkWSSLE/A/4_parties         	       1	 275342104 ns/op	 125560875 ns/aggregate	 107507670 ns/elect	  42270637 ns/register
+BenchmarkWSSLE/A/4_parties         	       1	 275638493 ns/op	 125605136 ns/aggregate	 107633060 ns/elect	  42397137 ns/register
+BenchmarkWSSLE/A/8_parties         	       1	 415365042 ns/op	 264067321 ns/aggregate	 108391035 ns/elect	  42903312 ns/register
+BenchmarkWSSLE/A/8_parties         	       1	 422243978 ns/op	 263012439 ns/aggregate	 115599097 ns/elect	  43628021 ns/register
+BenchmarkWSSLE/A/8_parties         	       1	 441517099 ns/op	 282490336 ns/aggregate	 114384021 ns/elect	  44640049 ns/register
+BenchmarkWSSLE/A/8_parties         	       1	 415726424 ns/op	 262828276 ns/aggregate	 107643866 ns/elect	  45251217 ns/register
+BenchmarkWSSLE/A/8_parties         	       1	 425475472 ns/op	 274117555 ns/aggregate	 108876010 ns/elect	  42478864 ns/register
+BenchmarkWSSLE/A/8_parties         	       1	 420530089 ns/op	 269829647 ns/aggregate	 107672454 ns/elect	  43025035 ns/register
+BenchmarkWSSLE/A/8_parties         	       1	 413039012 ns/op	 262730735 ns/aggregate	 107727385 ns/elect	  42577621 ns/register
+BenchmarkWSSLE/A/8_parties         	       1	 447691662 ns/op	 285572990 ns/aggregate	 119320729 ns/elect	  42793340 ns/register
+BenchmarkWSSLE/A/8_parties         	       1	 417043331 ns/op	 264033073 ns/aggregate	 107727065 ns/elect	  45280623 ns/register
+BenchmarkWSSLE/A/8_parties         	       1	 413524127 ns/op	 262838564 ns/aggregate	 107775723 ns/elect	  42907214 ns/register
+BenchmarkWSSLE/A/16_parties        	       1	 737600136 ns/op	 573249856 ns/aggregate	 119172054 ns/elect	  45171854 ns/register
+BenchmarkWSSLE/A/16_parties        	       1	 694694677 ns/op	 541796842 ns/aggregate	 107935476 ns/elect	  44959674 ns/register
+BenchmarkWSSLE/A/16_parties        	       1	 706669659 ns/op	 544171252 ns/aggregate	 119775279 ns/elect	  42720163 ns/register
+BenchmarkWSSLE/A/16_parties        	       1	 706987881 ns/op	 554795423 ns/aggregate	 107804137 ns/elect	  44385470 ns/register
+BenchmarkWSSLE/A/16_parties        	       1	 690437573 ns/op	 537620151 ns/aggregate	 107818474 ns/elect	  44996200 ns/register
+BenchmarkWSSLE/A/16_parties        	       1	 697520527 ns/op	 546951800 ns/aggregate	 107934989 ns/elect	  42631194 ns/register
+BenchmarkWSSLE/A/16_parties        	       1	 699393210 ns/op	 548915135 ns/aggregate	 107713301 ns/elect	  42761855 ns/register
+BenchmarkWSSLE/A/16_parties        	       1	 689414848 ns/op	 538843487 ns/aggregate	 107998519 ns/elect	  42569624 ns/register
+BenchmarkWSSLE/A/16_parties        	       1	 715362755 ns/op	 563970945 ns/aggregate	 108712956 ns/elect	  42672878 ns/register
+BenchmarkWSSLE/A/16_parties        	       1	 700510062 ns/op	 547920186 ns/aggregate	 107790550 ns/elect	  44796642 ns/register
+BenchmarkWSSLE/A/32_parties        	       1	1272145383 ns/op	1110281045 ns/aggregate	 119637150 ns/elect	  42223827 ns/register
+BenchmarkWSSLE/A/32_parties        	       1	1254561251 ns/op	1102390683 ns/aggregate	 109140896 ns/elect	  43026732 ns/register
+BenchmarkWSSLE/A/32_parties        	       1	1277973592 ns/op	1125000863 ns/aggregate	 109943815 ns/elect	  43025536 ns/register
+BenchmarkWSSLE/A/32_parties        	       1	1239809654 ns/op	1089032480 ns/aggregate	 108113970 ns/elect	  42660236 ns/register
+BenchmarkWSSLE/A/32_parties        	       1	1250351062 ns/op	1099519950 ns/aggregate	 108092563 ns/elect	  42735311 ns/register
+BenchmarkWSSLE/A/32_parties        	       1	1237797847 ns/op	1087083628 ns/aggregate	 108007828 ns/elect	  42703379 ns/register
+BenchmarkWSSLE/A/32_parties        	       1	1274059288 ns/op	1123445659 ns/aggregate	 107949481 ns/elect	  42658487 ns/register
+BenchmarkWSSLE/A/32_parties        	       1	1241943530 ns/op	1089398491 ns/aggregate	 107913234 ns/elect	  44628572 ns/register
+BenchmarkWSSLE/A/32_parties        	       1	1270379473 ns/op	1112069299 ns/aggregate	 115451255 ns/elect	  42855873 ns/register
+BenchmarkWSSLE/A/32_parties        	       1	1251050970 ns/op	1098711357 ns/aggregate	 107984572 ns/elect	  44351760 ns/register
+BenchmarkWSSLE/A/64_parties        	       1	2384464854 ns/op	2209296761 ns/aggregate	 129001718 ns/elect	  46162686 ns/register
+BenchmarkWSSLE/A/64_parties        	       1	2369782253 ns/op	2215997557 ns/aggregate	 108215257 ns/elect	  45566652 ns/register
+BenchmarkWSSLE/A/64_parties        	       1	2377957131 ns/op	2227520360 ns/aggregate	 107979840 ns/elect	  42453506 ns/register
+BenchmarkWSSLE/A/64_parties        	       1	2371381510 ns/op	2220699266 ns/aggregate	 107898858 ns/elect	  42780464 ns/register
+BenchmarkWSSLE/A/64_parties        	       1	2377388896 ns/op	2223213155 ns/aggregate	 108756044 ns/elect	  45416865 ns/register
+BenchmarkWSSLE/A/64_parties        	       1	2340382057 ns/op	2189475251 ns/aggregate	 108066377 ns/elect	  42837180 ns/register
+BenchmarkWSSLE/A/64_parties        	       1	2339612046 ns/op	2188690899 ns/aggregate	 108096172 ns/elect	  42818138 ns/register
+BenchmarkWSSLE/A/64_parties        	       1	2372285984 ns/op	2220059807 ns/aggregate	 107944444 ns/elect	  44278474 ns/register
+BenchmarkWSSLE/A/64_parties        	       1	2377703874 ns/op	2226894976 ns/aggregate	 107969048 ns/elect	  42836487 ns/register
+BenchmarkWSSLE/A/64_parties        	       1	2341153641 ns/op	2186097993 ns/aggregate	 110621907 ns/elect	  44428666 ns/register
+BenchmarkWSSLE/A/128_parties       	       1	4659097160 ns/op	4491346962 ns/aggregate	 121711990 ns/elect	  46034473 ns/register
+BenchmarkWSSLE/A/128_parties       	       1	4582032475 ns/op	4430306214 ns/aggregate	 108939320 ns/elect	  42783837 ns/register
+BenchmarkWSSLE/A/128_parties       	       1	4561755564 ns/op	4411232651 ns/aggregate	 107953372 ns/elect	  42565866 ns/register
+BenchmarkWSSLE/A/128_parties       	       1	4578464106 ns/op	4427456898 ns/aggregate	 108181558 ns/elect	  42821943 ns/register
+BenchmarkWSSLE/A/128_parties       	       1	4620766195 ns/op	4470012896 ns/aggregate	 107961753 ns/elect	  42788049 ns/register
+BenchmarkWSSLE/A/128_parties       	       1	4578106023 ns/op	4427302357 ns/aggregate	 107987738 ns/elect	  42812133 ns/register
+BenchmarkWSSLE/A/128_parties       	       1	4579246545 ns/op	4428429448 ns/aggregate	 108081909 ns/elect	  42731908 ns/register
+BenchmarkWSSLE/A/128_parties       	       1	4617475220 ns/op	4466672969 ns/aggregate	 107962602 ns/elect	  42835904 ns/register
+BenchmarkWSSLE/A/128_parties       	       1	4553632545 ns/op	4401996881 ns/aggregate	 108915931 ns/elect	  42714122 ns/register
+BenchmarkWSSLE/A/128_parties       	       1	4573714115 ns/op	4421211307 ns/aggregate	 108252943 ns/elect	  44246412 ns/register
+BenchmarkWSSLE/A/256_parties       	       1	9138654391 ns/op	8970719403 ns/aggregate	 121869904 ns/elect	  46061657 ns/register
+BenchmarkWSSLE/A/256_parties       	       1	9071635117 ns/op	8919991918 ns/aggregate	 108228120 ns/elect	  43411720 ns/register
+BenchmarkWSSLE/A/256_parties       	       1	9026688778 ns/op	8875679191 ns/aggregate	 108302591 ns/elect	  42703509 ns/register
+BenchmarkWSSLE/A/256_parties       	       1	9013061310 ns/op	8862111856 ns/aggregate	 108137190 ns/elect	  42808725 ns/register
+BenchmarkWSSLE/A/256_parties       	       1	9014954214 ns/op	8864067679 ns/aggregate	 108028889 ns/elect	  42854230 ns/register
+BenchmarkWSSLE/A/256_parties       	       1	9066522037 ns/op	8915535895 ns/aggregate	 108175304 ns/elect	  42807781 ns/register
+BenchmarkWSSLE/A/256_parties       	       1	9022697610 ns/op	8871928832 ns/aggregate	 107971508 ns/elect	  42793761 ns/register
+BenchmarkWSSLE/A/256_parties       	       1	9056613194 ns/op	8905813242 ns/aggregate	 108053278 ns/elect	  42743507 ns/register
+BenchmarkWSSLE/A/256_parties       	       1	9024518491 ns/op	8873729174 ns/aggregate	 108029521 ns/elect	  42756609 ns/register
+BenchmarkWSSLE/A/256_parties       	       1	9059041863 ns/op	8907329691 ns/aggregate	 108900724 ns/elect	  42807733 ns/register
+BenchmarkWSSLE/A/512_parties       	       1	18509242027 ns/op	18339403986 ns/aggregate	 124160038 ns/elect	  45674547 ns/register
+BenchmarkWSSLE/A/512_parties       	       1	17948604476 ns/op	17797321128 ns/aggregate	 108331060 ns/elect	  42948815 ns/register
+BenchmarkWSSLE/A/512_parties       	       1	18199553628 ns/op	18048556564 ns/aggregate	 108138554 ns/elect	  42855225 ns/register
+BenchmarkWSSLE/A/512_parties       	       1	18276864185 ns/op	18122994546 ns/aggregate	 111051776 ns/elect	  42814751 ns/register
+BenchmarkWSSLE/A/512_parties       	       1	18265578789 ns/op	18102384532 ns/aggregate	 120336417 ns/elect	  42852527 ns/register
+BenchmarkWSSLE/A/512_parties       	       1	18536024232 ns/op	18381394403 ns/aggregate	 108153162 ns/elect	  46473072 ns/register
+BenchmarkWSSLE/A/512_parties       	       1	18207664289 ns/op	18055894683 ns/aggregate	 108207918 ns/elect	  43557773 ns/register
+BenchmarkWSSLE/A/512_parties       	       1	18682017823 ns/op	18521064317 ns/aggregate	 118103193 ns/elect	  42844134 ns/register
+BenchmarkWSSLE/A/512_parties       	       1	18632335455 ns/op	18474755698 ns/aggregate	 111212462 ns/elect	  46364011 ns/register
+BenchmarkWSSLE/A/512_parties       	       1	18200278467 ns/op	18047328674 ns/aggregate	 109064286 ns/elect	  43882192 ns/register
+BenchmarkWSSLE/A/1024_parties      	       1	39773127495 ns/op	39603661823 ns/aggregate	 123782561 ns/elect	  45678682 ns/register
+BenchmarkWSSLE/A/1024_parties      	       1	39297177848 ns/op	39130278151 ns/aggregate	 120958719 ns/elect	  45935472 ns/register
+BenchmarkWSSLE/A/1024_parties      	       1	37012529914 ns/op	36843962845 ns/aggregate	 123689794 ns/elect	  44871192 ns/register
+BenchmarkWSSLE/A/1024_parties      	       1	39083298106 ns/op	38928265470 ns/aggregate	 108347643 ns/elect	  46681530 ns/register
+BenchmarkWSSLE/A/1024_parties      	       1	38236940420 ns/op	38070082666 ns/aggregate	 121044351 ns/elect	  45807228 ns/register
+BenchmarkWSSLE/A/1024_parties      	       1	37798352856 ns/op	37643065819 ns/aggregate	 108402824 ns/elect	  46880769 ns/register
+BenchmarkWSSLE/A/1024_parties      	       1	39543416245 ns/op	39376914445 ns/aggregate	 123007866 ns/elect	  43487489 ns/register
+BenchmarkWSSLE/A/1024_parties      	       1	37502114402 ns/op	37334170744 ns/aggregate	 120912658 ns/elect	  47025150 ns/register
+BenchmarkWSSLE/A/1024_parties      	       1	38346719848 ns/op	38191889715 ns/aggregate	 108190387 ns/elect	  46636458 ns/register
+BenchmarkWSSLE/A/1024_parties      	       1	38887646857 ns/op	38721613744 ns/aggregate	 121235796 ns/elect	  44790167 ns/register
+BenchmarkWSSLE/A/2048_parties      	       1	79794384662 ns/op	79626902467 ns/aggregate	 121858113 ns/elect	  45618534 ns/register
+BenchmarkWSSLE/A/2048_parties      	       1	80068915813 ns/op	79901477324 ns/aggregate	 120818538 ns/elect	  46613673 ns/register
+BenchmarkWSSLE/A/2048_parties      	       1	80019061845 ns/op	79852405019 ns/aggregate	 120953076 ns/elect	  45697520 ns/register
+BenchmarkWSSLE/A/2048_parties      	       1	79967864213 ns/op	79799455162 ns/aggregate	 121462440 ns/elect	  46940782 ns/register
+BenchmarkWSSLE/A/2048_parties      	       1	79717450844 ns/op	79546838657 ns/aggregate	 123101636 ns/elect	  47503366 ns/register
+BenchmarkWSSLE/A/2048_parties      	       1	80106721758 ns/op	79938842869 ns/aggregate	 120978953 ns/elect	  46893834 ns/register
+BenchmarkWSSLE/A/2048_parties      	       1	80088862958 ns/op	79920897083 ns/aggregate	 120968683 ns/elect	  46990662 ns/register
+BenchmarkWSSLE/A/2048_parties      	       1	79977543857 ns/op	79809771256 ns/aggregate	 120857629 ns/elect	  46908517 ns/register
+BenchmarkWSSLE/A/2048_parties      	       1	80029939381 ns/op	79861321858 ns/aggregate	 121559290 ns/elect	  47051742 ns/register
+BenchmarkWSSLE/A/2048_parties      	       1	79796219478 ns/op	79628310430 ns/aggregate	 120920057 ns/elect	  46983116 ns/register
+BenchmarkWSSLE/B/2_parties         	       1	 171566264 ns/op	  50561969 ns/aggregate	  76995341 ns/elect	  44006244 ns/register
+BenchmarkWSSLE/B/2_parties         	       1	 171387881 ns/op	  54246537 ns/aggregate	  73059498 ns/elect	  44079567 ns/register
+BenchmarkWSSLE/B/2_parties         	       1	 166358410 ns/op	  49731672 ns/aggregate	  74776175 ns/elect	  41848833 ns/register
+BenchmarkWSSLE/B/2_parties         	       1	 163269486 ns/op	  49397985 ns/aggregate	  72217530 ns/elect	  41652019 ns/register
+BenchmarkWSSLE/B/2_parties         	       1	 165186700 ns/op	  49354358 ns/aggregate	  74397542 ns/elect	  41433375 ns/register
+BenchmarkWSSLE/B/2_parties         	       1	 163343381 ns/op	  49488157 ns/aggregate	  72327216 ns/elect	  41526259 ns/register
+BenchmarkWSSLE/B/2_parties         	       1	 165730877 ns/op	  49355146 ns/aggregate	  74633558 ns/elect	  41740468 ns/register
+BenchmarkWSSLE/B/2_parties         	       1	 163496841 ns/op	  49468817 ns/aggregate	  72255640 ns/elect	  41770666 ns/register
+BenchmarkWSSLE/B/2_parties         	       1	 165543443 ns/op	  51707061 ns/aggregate	  72197734 ns/elect	  41637113 ns/register
+BenchmarkWSSLE/B/2_parties         	       1	 165530455 ns/op	  49397403 ns/aggregate	  74430578 ns/elect	  41700598 ns/register
+BenchmarkWSSLE/B/4_parties         	       1	 225587804 ns/op	 111449808 ns/aggregate	  73083387 ns/elect	  41051040 ns/register
+BenchmarkWSSLE/B/4_parties         	       1	 230515170 ns/op	 114003880 ns/aggregate	  73318549 ns/elect	  43190548 ns/register
+BenchmarkWSSLE/B/4_parties         	       1	 225024781 ns/op	 110805383 ns/aggregate	  72388151 ns/elect	  41829448 ns/register
+BenchmarkWSSLE/B/4_parties         	       1	 225165621 ns/op	 110925002 ns/aggregate	  72353627 ns/elect	  41885210 ns/register
+BenchmarkWSSLE/B/4_parties         	       1	 225351999 ns/op	 109178638 ns/aggregate	  74257051 ns/elect	  41914203 ns/register
+BenchmarkWSSLE/B/4_parties         	       1	 226418795 ns/op	 110210952 ns/aggregate	  74202315 ns/elect	  42003531 ns/register
+BenchmarkWSSLE/B/4_parties         	       1	 225007916 ns/op	 109073678 ns/aggregate	  74225613 ns/elect	  41706387 ns/register
+BenchmarkWSSLE/B/4_parties         	       1	 223043351 ns/op	 109085100 ns/aggregate	  72274586 ns/elect	  41681542 ns/register
+BenchmarkWSSLE/B/4_parties         	       1	 224778977 ns/op	 110222569 ns/aggregate	  72360600 ns/elect	  42193570 ns/register
+BenchmarkWSSLE/B/4_parties         	       1	 226025775 ns/op	 109485375 ns/aggregate	  72448552 ns/elect	  44089689 ns/register
+BenchmarkWSSLE/B/8_parties         	       1	 369800566 ns/op	 241618831 ns/aggregate	  84466475 ns/elect	  43712264 ns/register
+BenchmarkWSSLE/B/8_parties         	       1	 353731314 ns/op	 237786537 ns/aggregate	  72514901 ns/elect	  43427088 ns/register
+BenchmarkWSSLE/B/8_parties         	       1	 346481969 ns/op	 231936440 ns/aggregate	  72470052 ns/elect	  42073517 ns/register
+BenchmarkWSSLE/B/8_parties         	       1	 350754845 ns/op	 230067856 ns/aggregate	  75017897 ns/elect	  45666880 ns/register
+BenchmarkWSSLE/B/8_parties         	       1	 347022064 ns/op	 231714133 ns/aggregate	  72504103 ns/elect	  42801899 ns/register
+BenchmarkWSSLE/B/8_parties         	       1	 348461324 ns/op	 232883692 ns/aggregate	  72583210 ns/elect	  42992621 ns/register
+BenchmarkWSSLE/B/8_parties         	       1	 350919399 ns/op	 232799290 ns/aggregate	  74922566 ns/elect	  43196052 ns/register
+BenchmarkWSSLE/B/8_parties         	       1	 348125417 ns/op	 231390590 ns/aggregate	  75026343 ns/elect	  41706393 ns/register
+BenchmarkWSSLE/B/8_parties         	       1	 347478292 ns/op	 232903821 ns/aggregate	  72515510 ns/elect	  42057181 ns/register
+BenchmarkWSSLE/B/8_parties         	       1	 348077954 ns/op	 232728531 ns/aggregate	  72329611 ns/elect	  43018074 ns/register
+BenchmarkWSSLE/B/16_parties        	       1	 588029669 ns/op	 474023170 ns/aggregate	  73090773 ns/elect	  40912579 ns/register
+BenchmarkWSSLE/B/16_parties        	       1	 603214683 ns/op	 482751431 ns/aggregate	  75728083 ns/elect	  44732271 ns/register
+BenchmarkWSSLE/B/16_parties        	       1	 590428722 ns/op	 472197840 ns/aggregate	  75127200 ns/elect	  43101317 ns/register
+BenchmarkWSSLE/B/16_parties        	       1	 593540524 ns/op	 476517899 ns/aggregate	  74948714 ns/elect	  42071835 ns/register
+BenchmarkWSSLE/B/16_parties        	       1	 592552307 ns/op	 475301745 ns/aggregate	  75274601 ns/elect	  41973793 ns/register
+BenchmarkWSSLE/B/16_parties        	       1	 592484485 ns/op	 474291789 ns/aggregate	  74838637 ns/elect	  43351304 ns/register
+BenchmarkWSSLE/B/16_parties        	       1	 593466112 ns/op	 475251583 ns/aggregate	  75005474 ns/elect	  43206881 ns/register
+BenchmarkWSSLE/B/16_parties        	       1	 591352330 ns/op	 474354864 ns/aggregate	  74922970 ns/elect	  42071891 ns/register
+BenchmarkWSSLE/B/16_parties        	       1	 593293726 ns/op	 477704011 ns/aggregate	  72486802 ns/elect	  43100655 ns/register
+BenchmarkWSSLE/B/16_parties        	       1	 592952593 ns/op	 477097111 ns/aggregate	  72687238 ns/elect	  43165325 ns/register
+BenchmarkWSSLE/B/32_parties        	       1	1076631212 ns/op	 958120226 ns/aggregate	  74693787 ns/elect	  43814191 ns/register
+BenchmarkWSSLE/B/32_parties        	       1	1082184191 ns/op	 966141271 ns/aggregate	  72619694 ns/elect	  43420960 ns/register
+BenchmarkWSSLE/B/32_parties        	       1	1081228733 ns/op	 966730645 ns/aggregate	  72695463 ns/elect	  41800328 ns/register
+BenchmarkWSSLE/B/32_parties        	       1	1079064317 ns/op	 963253806 ns/aggregate	  72554469 ns/elect	  43253176 ns/register
+BenchmarkWSSLE/B/32_parties        	       1	1080484203 ns/op	 965752982 ns/aggregate	  72594939 ns/elect	  42134228 ns/register
+BenchmarkWSSLE/B/32_parties        	       1	1078595143 ns/op	 962674394 ns/aggregate	  72581387 ns/elect	  43337077 ns/register
+BenchmarkWSSLE/B/32_parties        	       1	1082176902 ns/op	 962518432 ns/aggregate	  74583953 ns/elect	  45071930 ns/register
+BenchmarkWSSLE/B/32_parties        	       1	1079459656 ns/op	 961716264 ns/aggregate	  74539930 ns/elect	  43201362 ns/register
+BenchmarkWSSLE/B/32_parties        	       1	1081324020 ns/op	 966580963 ns/aggregate	  72627789 ns/elect	  42113375 ns/register
+BenchmarkWSSLE/B/32_parties        	       1	1077700790 ns/op	 961797812 ns/aggregate	  72598015 ns/elect	  43302705 ns/register
+BenchmarkWSSLE/B/64_parties        	       1	2062940884 ns/op	1944262255 ns/aggregate	  74932462 ns/elect	  43743081 ns/register
+BenchmarkWSSLE/B/64_parties        	       1	2027478108 ns/op	1911973369 ns/aggregate	  73110470 ns/elect	  42391292 ns/register
+BenchmarkWSSLE/B/64_parties        	       1	2040810800 ns/op	1925855104 ns/aggregate	  72875154 ns/elect	  42078008 ns/register
+BenchmarkWSSLE/B/64_parties        	       1	2039286029 ns/op	1922733071 ns/aggregate	  72788205 ns/elect	  43762246 ns/register
+BenchmarkWSSLE/B/64_parties        	       1	2040396113 ns/op	1924173133 ns/aggregate	  72816800 ns/elect	  43403703 ns/register
+BenchmarkWSSLE/B/64_parties        	       1	2041022762 ns/op	1924928921 ns/aggregate	  72792260 ns/elect	  43299070 ns/register
+BenchmarkWSSLE/B/64_parties        	       1	2039422528 ns/op	1924235799 ns/aggregate	  72891850 ns/elect	  42292380 ns/register
+BenchmarkWSSLE/B/64_parties        	       1	2041036114 ns/op	1925540601 ns/aggregate	  73214128 ns/elect	  42278968 ns/register
+BenchmarkWSSLE/B/64_parties        	       1	2046014923 ns/op	1929084285 ns/aggregate	  73574461 ns/elect	  43353385 ns/register
+BenchmarkWSSLE/B/64_parties        	       1	2042211643 ns/op	1925949079 ns/aggregate	  73847516 ns/elect	  42413101 ns/register
+BenchmarkWSSLE/B/128_parties       	       1	4276440761 ns/op	4144518425 ns/aggregate	  84939372 ns/elect	  46979460 ns/register
+BenchmarkWSSLE/B/128_parties       	       1	4187297706 ns/op	4065352487 ns/aggregate	  79551356 ns/elect	  42388092 ns/register
+BenchmarkWSSLE/B/128_parties       	       1	4190970437 ns/op	4066880874 ns/aggregate	  79218014 ns/elect	  44868780 ns/register
+BenchmarkWSSLE/B/128_parties       	       1	4264019235 ns/op	4148411499 ns/aggregate	  72833842 ns/elect	  42771555 ns/register
+BenchmarkWSSLE/B/128_parties       	       1	3982504524 ns/op	3865202051 ns/aggregate	  73945032 ns/elect	  43355221 ns/register
+BenchmarkWSSLE/B/128_parties       	       1	3983706752 ns/op	3867301354 ns/aggregate	  72986286 ns/elect	  43414860 ns/register
+BenchmarkWSSLE/B/128_parties       	       1	4344842853 ns/op	4215769934 ns/aggregate	  85580277 ns/elect	  43488822 ns/register
+BenchmarkWSSLE/B/128_parties       	       1	4321443088 ns/op	4201413642 ns/aggregate	  73113526 ns/elect	  46913169 ns/register
+BenchmarkWSSLE/B/128_parties       	       1	3983070289 ns/op	3867605235 ns/aggregate	  72900719 ns/elect	  42561856 ns/register
+BenchmarkWSSLE/B/128_parties       	       1	3986684394 ns/op	3870611806 ns/aggregate	  72731819 ns/elect	  43338118 ns/register
+BenchmarkWSSLE/B/256_parties       	       1	8469147847 ns/op	8338721358 ns/aggregate	  86568613 ns/elect	  43854781 ns/register
+BenchmarkWSSLE/B/256_parties       	       1	8234700545 ns/op	8108442041 ns/aggregate	  83740367 ns/elect	  42513504 ns/register
+BenchmarkWSSLE/B/256_parties       	       1	8263971473 ns/op	8140205422 ns/aggregate	  79446160 ns/elect	  44317223 ns/register
+BenchmarkWSSLE/B/256_parties       	       1	8510220449 ns/op	8392323270 ns/aggregate	  73965673 ns/elect	  43928839 ns/register
+BenchmarkWSSLE/B/256_parties       	       1	7865834272 ns/op	7747241822 ns/aggregate	  76149957 ns/elect	  42439911 ns/register
+BenchmarkWSSLE/B/256_parties       	       1	7879862148 ns/op	7759304889 ns/aggregate	  77137395 ns/elect	  43414869 ns/register
+BenchmarkWSSLE/B/256_parties       	       1	8460271439 ns/op	8329991083 ns/aggregate	  84954630 ns/elect	  45321841 ns/register
+BenchmarkWSSLE/B/256_parties       	       1	8018934565 ns/op	7900881823 ns/aggregate	  72898187 ns/elect	  45152047 ns/register
+BenchmarkWSSLE/B/256_parties       	       1	8523346267 ns/op	8406585280 ns/aggregate	  73285287 ns/elect	  43473100 ns/register
+BenchmarkWSSLE/B/256_parties       	       1	7863169756 ns/op	7744564048 ns/aggregate	  76264077 ns/elect	  42339119 ns/register
+BenchmarkWSSLE/B/512_parties       	       1	16542077378 ns/op	16413228604 ns/aggregate	  84721440 ns/elect	  44124204 ns/register
+BenchmarkWSSLE/B/512_parties       	       1	16258612281 ns/op	16143588567 ns/aggregate	  73443008 ns/elect	  41576937 ns/register
+BenchmarkWSSLE/B/512_parties       	       1	15518963952 ns/op	15401793438 ns/aggregate	  75592445 ns/elect	  41572656 ns/register
+BenchmarkWSSLE/B/512_parties       	       1	16290786738 ns/op	16164758102 ns/aggregate	  81414210 ns/elect	  44610069 ns/register
+BenchmarkWSSLE/B/512_parties       	       1	16044180492 ns/op	15926962939 ns/aggregate	  72847554 ns/elect	  44367245 ns/register
+BenchmarkWSSLE/B/512_parties       	       1	16052658027 ns/op	15938170922 ns/aggregate	  72987091 ns/elect	  41497733 ns/register
+BenchmarkWSSLE/B/512_parties       	       1	16188117182 ns/op	16073302491 ns/aggregate	  73404732 ns/elect	  41406675 ns/register
+BenchmarkWSSLE/B/512_parties       	       1	15482009366 ns/op	15364718888 ns/aggregate	  75771683 ns/elect	  41514697 ns/register
+BenchmarkWSSLE/B/512_parties       	       1	16023026357 ns/op	15897593067 ns/aggregate	  83721253 ns/elect	  41708286 ns/register
+BenchmarkWSSLE/B/512_parties       	       1	16259763816 ns/op	16141942986 ns/aggregate	  72970330 ns/elect	  44847422 ns/register
+BenchmarkWSSLE/B/1024_parties      	       1	33611033164 ns/op	33478884629 ns/aggregate	  87313898 ns/elect	  44829007 ns/register
+BenchmarkWSSLE/B/1024_parties      	       1	33153178667 ns/op	33034362372 ns/aggregate	  73760958 ns/elect	  45050352 ns/register
+BenchmarkWSSLE/B/1024_parties      	       1	33318490375 ns/op	33192716047 ns/aggregate	  84291429 ns/elect	  41477300 ns/register
+BenchmarkWSSLE/B/1024_parties      	       1	33434240968 ns/op	33316472242 ns/aggregate	  72917624 ns/elect	  44848070 ns/register
+BenchmarkWSSLE/B/1024_parties      	       1	33495399821 ns/op	33372351984 ns/aggregate	  81050372 ns/elect	  41991110 ns/register
+BenchmarkWSSLE/B/1024_parties      	       1	33447768571 ns/op	33326870292 ns/aggregate	  76162820 ns/elect	  44732072 ns/register
+BenchmarkWSSLE/B/1024_parties      	       1	32825116045 ns/op	32707008645 ns/aggregate	  73589295 ns/elect	  44512435 ns/register
+BenchmarkWSSLE/B/1024_parties      	       1	34096893623 ns/op	33968675650 ns/aggregate	  83662155 ns/elect	  44551264 ns/register
+BenchmarkWSSLE/B/1024_parties      	       1	32071389964 ns/op	31953255365 ns/aggregate	  73325745 ns/elect	  44805257 ns/register
+BenchmarkWSSLE/B/1024_parties      	       1	34167419861 ns/op	34042269921 ns/aggregate	  83753114 ns/elect	  41391873 ns/register
+BenchmarkWSSLE/B/2048_parties      	       1	71426837807 ns/op	71295944518 ns/aggregate	  86834121 ns/elect	  44053492 ns/register
+BenchmarkWSSLE/B/2048_parties      	       1	71916157744 ns/op	71784627545 ns/aggregate	  86516855 ns/elect	  45006744 ns/register
+BenchmarkWSSLE/B/2048_parties      	       1	71948430630 ns/op	71816338887 ns/aggregate	  86427476 ns/elect	  45657151 ns/register
+BenchmarkWSSLE/B/2048_parties      	       1	71893564599 ns/op	71764308384 ns/aggregate	  84210004 ns/elect	  45040776 ns/register
+BenchmarkWSSLE/B/2048_parties      	       1	71955146697 ns/op	71823251533 ns/aggregate	  86901582 ns/elect	  44986860 ns/register
+BenchmarkWSSLE/B/2048_parties      	       1	71904247779 ns/op	71772808683 ns/aggregate	  86437775 ns/elect	  44995918 ns/register
+BenchmarkWSSLE/B/2048_parties      	       1	71898557915 ns/op	71766830065 ns/aggregate	  86728948 ns/elect	  44993287 ns/register
+BenchmarkWSSLE/B/2048_parties      	       1	71907323840 ns/op	71778027090 ns/aggregate	  84209690 ns/elect	  45080805 ns/register
+BenchmarkWSSLE/B/2048_parties      	       1	71486967391 ns/op	71357155718 ns/aggregate	  84374816 ns/elect	  45430869 ns/register
+BenchmarkWSSLE/B/2048_parties      	       1	71971955609 ns/op	71840366808 ns/aggregate	  86529385 ns/elect	  45053983 ns/register
+BenchmarkWSSLE/C/2_parties         	       1	  58562202 ns/op	  17745489 ns/aggregate	  26329586 ns/elect	  14484347 ns/register
+BenchmarkWSSLE/C/2_parties         	       1	  60402822 ns/op	  19103435 ns/aggregate	  26515368 ns/elect	  14780640 ns/register
+BenchmarkWSSLE/C/2_parties         	       1	  60688365 ns/op	  18812289 ns/aggregate	  27495165 ns/elect	  14378847 ns/register
+BenchmarkWSSLE/C/2_parties         	       1	  62078962 ns/op	  17478577 ns/aggregate	  27061947 ns/elect	  17536929 ns/register
+BenchmarkWSSLE/C/2_parties         	       1	  59562221 ns/op	  18437492 ns/aggregate	  26897635 ns/elect	  14225702 ns/register
+BenchmarkWSSLE/C/2_parties         	       1	  58351986 ns/op	  18330107 ns/aggregate	  25754731 ns/elect	  14265851 ns/register
+BenchmarkWSSLE/C/2_parties         	       1	  58401641 ns/op	  18428405 ns/aggregate	  25764798 ns/elect	  14207153 ns/register
+BenchmarkWSSLE/C/2_parties         	       1	  58217249 ns/op	  18292489 ns/aggregate	  25696206 ns/elect	  14227401 ns/register
+BenchmarkWSSLE/C/2_parties         	       1	  58213031 ns/op	  18328238 ns/aggregate	  25703838 ns/elect	  14179787 ns/register
+BenchmarkWSSLE/C/2_parties         	       1	  58177872 ns/op	  18277242 ns/aggregate	  25670323 ns/elect	  14229146 ns/register
+BenchmarkWSSLE/C/4_parties         	       1	  82802180 ns/op	  42065371 ns/aggregate	  26223256 ns/elect	  14510796 ns/register
+BenchmarkWSSLE/C/4_parties         	       1	  82016221 ns/op	  39171909 ns/aggregate	  28488892 ns/elect	  14353629 ns/register
+BenchmarkWSSLE/C/4_parties         	       1	  79541491 ns/op	  39276198 ns/aggregate	  26018664 ns/elect	  14245063 ns/register
+BenchmarkWSSLE/C/4_parties         	       1	  79465767 ns/op	  39277598 ns/aggregate	  25893286 ns/elect	  14293571 ns/register
+BenchmarkWSSLE/C/4_parties         	       1	  81668201 ns/op	  41460266 ns/aggregate	  25978148 ns/elect	  14228326 ns/register
+BenchmarkWSSLE/C/4_parties         	       1	  79537143 ns/op	  39318966 ns/aggregate	  25893886 ns/elect	  14322828 ns/register
+BenchmarkWSSLE/C/4_parties         	       1	  79540174 ns/op	  38358573 ns/aggregate	  25872393 ns/elect	  15307742 ns/register
+BenchmarkWSSLE/C/4_parties         	       1	  81959952 ns/op	  41713375 ns/aggregate	  25920064 ns/elect	  14324877 ns/register
+BenchmarkWSSLE/C/4_parties         	       1	  79597352 ns/op	  39399737 ns/aggregate	  25931862 ns/elect	  14264095 ns/register
+BenchmarkWSSLE/C/4_parties         	       1	  79623930 ns/op	  39431685 ns/aggregate	  25828926 ns/elect	  14361733 ns/register
+BenchmarkWSSLE/C/8_parties         	       1	 123863752 ns/op	  80534956 ns/aggregate	  26683277 ns/elect	  16642888 ns/register
+BenchmarkWSSLE/C/8_parties         	       1	 122075654 ns/op	  81487622 ns/aggregate	  26204038 ns/elect	  14381807 ns/register
+BenchmarkWSSLE/C/8_parties         	       1	 124788486 ns/op	  82035036 ns/aggregate	  26134936 ns/elect	  16616485 ns/register
+BenchmarkWSSLE/C/8_parties         	       1	 124679836 ns/op	  80845163 ns/aggregate	  28329761 ns/elect	  15502976 ns/register
+BenchmarkWSSLE/C/8_parties         	       1	 122408668 ns/op	  81976285 ns/aggregate	  26093666 ns/elect	  14337055 ns/register
+BenchmarkWSSLE/C/8_parties         	       1	 124519682 ns/op	  80866624 ns/aggregate	  28318106 ns/elect	  15333553 ns/register
+BenchmarkWSSLE/C/8_parties         	       1	 122132493 ns/op	  81784076 ns/aggregate	  26080143 ns/elect	  14266376 ns/register
+BenchmarkWSSLE/C/8_parties         	       1	 124359924 ns/op	  83016593 ns/aggregate	  26095881 ns/elect	  15245650 ns/register
+BenchmarkWSSLE/C/8_parties         	       1	 122161567 ns/op	  81872633 ns/aggregate	  26086533 ns/elect	  14200867 ns/register
+BenchmarkWSSLE/C/8_parties         	       1	 122072697 ns/op	  80704408 ns/aggregate	  26070252 ns/elect	  15296441 ns/register
+BenchmarkWSSLE/C/16_parties        	       1	 209158040 ns/op	 165840271 ns/aggregate	  26675509 ns/elect	  16639026 ns/register
+BenchmarkWSSLE/C/16_parties        	       1	 209675003 ns/op	 168966324 ns/aggregate	  26259719 ns/elect	  14447092 ns/register
+BenchmarkWSSLE/C/16_parties        	       1	 209935613 ns/op	 169235503 ns/aggregate	  26393259 ns/elect	  14304568 ns/register
+BenchmarkWSSLE/C/16_parties        	       1	 209853837 ns/op	 169138471 ns/aggregate	  26196283 ns/elect	  14516867 ns/register
+BenchmarkWSSLE/C/16_parties        	       1	 209939341 ns/op	 168254088 ns/aggregate	  26199637 ns/elect	  15483356 ns/register
+BenchmarkWSSLE/C/16_parties        	       1	 209527975 ns/op	 169144648 ns/aggregate	  26092592 ns/elect	  14288531 ns/register
+BenchmarkWSSLE/C/16_parties        	       1	 210501786 ns/op	 167935050 ns/aggregate	  28289492 ns/elect	  14275596 ns/register
+BenchmarkWSSLE/C/16_parties        	       1	 207302692 ns/op	 165741530 ns/aggregate	  26233573 ns/elect	  15325931 ns/register
+BenchmarkWSSLE/C/16_parties        	       1	 207409701 ns/op	 166941359 ns/aggregate	  26107334 ns/elect	  14359340 ns/register
+BenchmarkWSSLE/C/16_parties        	       1	 209509624 ns/op	 169124061 ns/aggregate	  26083268 ns/elect	  14300317 ns/register
+BenchmarkWSSLE/C/32_parties        	       1	 381801368 ns/op	 338451993 ns/aggregate	  28895564 ns/elect	  14450518 ns/register
+BenchmarkWSSLE/C/32_parties        	       1	 385120754 ns/op	 344219966 ns/aggregate	  26413728 ns/elect	  14484282 ns/register
+BenchmarkWSSLE/C/32_parties        	       1	 380237227 ns/op	 338520720 ns/aggregate	  26275138 ns/elect	  15439522 ns/register
+BenchmarkWSSLE/C/32_parties        	       1	 384165400 ns/op	 343597610 ns/aggregate	  26181501 ns/elect	  14384478 ns/register
+BenchmarkWSSLE/C/32_parties        	       1	 386245660 ns/op	 342430495 ns/aggregate	  29498603 ns/elect	  14312046 ns/register
+BenchmarkWSSLE/C/32_parties        	       1	 417493325 ns/op	 374363493 ns/aggregate	  26403846 ns/elect	  16724314 ns/register
+BenchmarkWSSLE/C/32_parties        	       1	 403246890 ns/op	 360734591 ns/aggregate	  26255624 ns/elect	  16254988 ns/register
+BenchmarkWSSLE/C/32_parties        	       1	 382539273 ns/op	 342031402 ns/aggregate	  26111707 ns/elect	  14394632 ns/register
+BenchmarkWSSLE/C/32_parties        	       1	 384958690 ns/op	 343485575 ns/aggregate	  26138483 ns/elect	  15333165 ns/register
+BenchmarkWSSLE/C/32_parties        	       1	 382720404 ns/op	 342198132 ns/aggregate	  26255359 ns/elect	  14265491 ns/register
+BenchmarkWSSLE/C/64_parties        	       1	 726752207 ns/op	 683685506 ns/aggregate	  27646866 ns/elect	  15416485 ns/register
+BenchmarkWSSLE/C/64_parties        	       1	 736543003 ns/op	 695607288 ns/aggregate	  26300619 ns/elect	  14632591 ns/register
+BenchmarkWSSLE/C/64_parties        	       1	 731192074 ns/op	 689442963 ns/aggregate	  26372053 ns/elect	  15374421 ns/register
+BenchmarkWSSLE/C/64_parties        	       1	 732822566 ns/op	 692090089 ns/aggregate	  26240758 ns/elect	  14488514 ns/register
+BenchmarkWSSLE/C/64_parties        	       1	 731627321 ns/op	 690948802 ns/aggregate	  26263306 ns/elect	  14412901 ns/register
+BenchmarkWSSLE/C/64_parties        	       1	 733159764 ns/op	 692212633 ns/aggregate	  26502635 ns/elect	  14441680 ns/register
+BenchmarkWSSLE/C/64_parties        	       1	 733277359 ns/op	 692373959 ns/aggregate	  26221044 ns/elect	  14679745 ns/register
+BenchmarkWSSLE/C/64_parties        	       1	 732374072 ns/op	 691669293 ns/aggregate	  26195063 ns/elect	  14507096 ns/register
+BenchmarkWSSLE/C/64_parties        	       1	 732941036 ns/op	 692275517 ns/aggregate	  26159296 ns/elect	  14504108 ns/register
+BenchmarkWSSLE/C/64_parties        	       1	 731185093 ns/op	 687070344 ns/aggregate	  28710735 ns/elect	  15402254 ns/register
+BenchmarkWSSLE/C/128_parties       	       1	1419201684 ns/op	1375094979 ns/aggregate	  28693869 ns/elect	  15409554 ns/register
+BenchmarkWSSLE/C/128_parties       	       1	1426576698 ns/op	1385410226 ns/aggregate	  26519837 ns/elect	  14643994 ns/register
+BenchmarkWSSLE/C/128_parties       	       1	1422958359 ns/op	1382074188 ns/aggregate	  26454684 ns/elect	  14426704 ns/register
+BenchmarkWSSLE/C/128_parties       	       1	1421809993 ns/op	1380780742 ns/aggregate	  26431078 ns/elect	  14595507 ns/register
+BenchmarkWSSLE/C/128_parties       	       1	1424541660 ns/op	1383558373 ns/aggregate	  26380516 ns/elect	  14599701 ns/register
+BenchmarkWSSLE/C/128_parties       	       1	1423058251 ns/op	1382018354 ns/aggregate	  26394088 ns/elect	  14643470 ns/register
+BenchmarkWSSLE/C/128_parties       	       1	1421473930 ns/op	1380533598 ns/aggregate	  26390612 ns/elect	  14546834 ns/register
+BenchmarkWSSLE/C/128_parties       	       1	1425857360 ns/op	1384898156 ns/aggregate	  26398376 ns/elect	  14558291 ns/register
+BenchmarkWSSLE/C/128_parties       	       1	1436031945 ns/op	1394930127 ns/aggregate	  26507198 ns/elect	  14591706 ns/register
+BenchmarkWSSLE/C/128_parties       	       1	1419851010 ns/op	1378833646 ns/aggregate	  26355917 ns/elect	  14658882 ns/register
+BenchmarkWSSLE/C/256_parties       	       1	2805931681 ns/op	2762867251 ns/aggregate	  27607658 ns/elect	  15453161 ns/register
+BenchmarkWSSLE/C/256_parties       	       1	2795768190 ns/op	2754558790 ns/aggregate	  26478264 ns/elect	  14728175 ns/register
+BenchmarkWSSLE/C/256_parties       	       1	2794913095 ns/op	2753661457 ns/aggregate	  26577687 ns/elect	  14671063 ns/register
+BenchmarkWSSLE/C/256_parties       	       1	2796344511 ns/op	2754054587 ns/aggregate	  27573137 ns/elect	  14713552 ns/register
+BenchmarkWSSLE/C/256_parties       	       1	2794779890 ns/op	2752484462 ns/aggregate	  26533987 ns/elect	  15758197 ns/register
+BenchmarkWSSLE/C/256_parties       	       1	2901044852 ns/op	2852583151 ns/aggregate	  32653057 ns/elect	  15803295 ns/register
+BenchmarkWSSLE/C/256_parties       	       1	3038489905 ns/op	2995587724 ns/aggregate	  26846477 ns/elect	  16052369 ns/register
+BenchmarkWSSLE/C/256_parties       	       1	2889186489 ns/op	2847859232 ns/aggregate	  26528874 ns/elect	  14795585 ns/register
+BenchmarkWSSLE/C/256_parties       	       1	2804571562 ns/op	2761215398 ns/aggregate	  27571482 ns/elect	  15780980 ns/register
+BenchmarkWSSLE/C/256_parties       	       1	2798815874 ns/op	2757619253 ns/aggregate	  26467760 ns/elect	  14725674 ns/register
+BenchmarkWSSLE/C/512_parties       	       1	5887692385 ns/op	5841448066 ns/aggregate	  30721180 ns/elect	  15519739 ns/register
+BenchmarkWSSLE/C/512_parties       	       1	5913991912 ns/op	5868250103 ns/aggregate	  29882319 ns/elect	  15854873 ns/register
+BenchmarkWSSLE/C/512_parties       	       1	5878880638 ns/op	5836394368 ns/aggregate	  27212250 ns/elect	  15270019 ns/register
+BenchmarkWSSLE/C/512_parties       	       1	5752301247 ns/op	5710942647 ns/aggregate	  26564402 ns/elect	  14790569 ns/register
+BenchmarkWSSLE/C/512_parties       	       1	5552446468 ns/op	5511247462 ns/aggregate	  26533192 ns/elect	  14662761 ns/register
+BenchmarkWSSLE/C/512_parties       	       1	5811221957 ns/op	5766477484 ns/aggregate	  30005177 ns/elect	  14733540 ns/register
+BenchmarkWSSLE/C/512_parties       	       1	5864644082 ns/op	5820692966 ns/aggregate	  26788997 ns/elect	  17158792 ns/register
+BenchmarkWSSLE/C/512_parties       	       1	5861434512 ns/op	5820056398 ns/aggregate	  26551261 ns/elect	  14823039 ns/register
+BenchmarkWSSLE/C/512_parties       	       1	5555358377 ns/op	5513090740 ns/aggregate	  27589001 ns/elect	  14675437 ns/register
+BenchmarkWSSLE/C/512_parties       	       1	5569468560 ns/op	5523678652 ns/aggregate	  29982994 ns/elect	  15801992 ns/register
+BenchmarkWSSLE/C/1024_parties      	       1	11965892273 ns/op	11918809975 ns/aggregate	  31635149 ns/elect	  15441165 ns/register
+BenchmarkWSSLE/C/1024_parties      	       1	11688421818 ns/op	11645456425 ns/aggregate	  26868720 ns/elect	  16093367 ns/register
+BenchmarkWSSLE/C/1024_parties      	       1	11738242026 ns/op	11695289494 ns/aggregate	  27179755 ns/elect	  15769134 ns/register
+BenchmarkWSSLE/C/1024_parties      	       1	11257539958 ns/op	11216230520 ns/aggregate	  26596342 ns/elect	  14709488 ns/register
+BenchmarkWSSLE/C/1024_parties      	       1	11019967285 ns/op	10976872828 ns/aggregate	  28401310 ns/elect	  14687580 ns/register
+BenchmarkWSSLE/C/1024_parties      	       1	11362953889 ns/op	11318970161 ns/aggregate	  28106087 ns/elect	  15874491 ns/register
+BenchmarkWSSLE/C/1024_parties      	       1	11409229217 ns/op	11366894908 ns/aggregate	  26493859 ns/elect	  15837338 ns/register
+BenchmarkWSSLE/C/1024_parties      	       1	11419588391 ns/op	11378316923 ns/aggregate	  26537218 ns/elect	  14730642 ns/register
+BenchmarkWSSLE/C/1024_parties      	       1	11299999930 ns/op	11258415409 ns/aggregate	  26807507 ns/elect	  14773481 ns/register
+BenchmarkWSSLE/C/1024_parties      	       1	10942272538 ns/op	10901075599 ns/aggregate	  26479992 ns/elect	  14713108 ns/register
+BenchmarkWSSLE/C/2048_parties      	       1	22808289424 ns/op	22762313097 ns/aggregate	  30576190 ns/elect	  15396143 ns/register
+BenchmarkWSSLE/C/2048_parties      	       1	22614709250 ns/op	22570617973 ns/aggregate	  26833119 ns/elect	  17253345 ns/register
+BenchmarkWSSLE/C/2048_parties      	       1	21909749832 ns/op	21864879547 ns/aggregate	  30042339 ns/elect	  14822242 ns/register
+BenchmarkWSSLE/C/2048_parties      	       1	23219644418 ns/op	23177057971 ns/aggregate	  26590317 ns/elect	  15992877 ns/register
+BenchmarkWSSLE/C/2048_parties      	       1	22483399448 ns/op	22438922409 ns/aggregate	  28763208 ns/elect	  15710335 ns/register
+BenchmarkWSSLE/C/2048_parties      	       1	23301399211 ns/op	23259722030 ns/aggregate	  26879760 ns/elect	  14793995 ns/register
+BenchmarkWSSLE/C/2048_parties      	       1	22349971460 ns/op	22305135319 ns/aggregate	  30042091 ns/elect	  14788628 ns/register
+BenchmarkWSSLE/C/2048_parties      	       1	23095757511 ns/op	23053017567 ns/aggregate	  26579302 ns/elect	  16156795 ns/register
+BenchmarkWSSLE/C/2048_parties      	       1	23120329998 ns/op	23078500635 ns/aggregate	  26825760 ns/elect	  14999390 ns/register
+BenchmarkWSSLE/C/2048_parties      	       1	22321251625 ns/op	22276305670 ns/aggregate	  29996416 ns/elect	  14944046 ns/register
+BenchmarkWSSLE/ALow/2_parties      	       1	 134605180 ns/op	  38172000 ns/aggregate	  73375436 ns/elect	  23054345 ns/register
+BenchmarkWSSLE/ALow/2_parties      	       1	 133716891 ns/op	  36307409 ns/aggregate	  73051187 ns/elect	  24355458 ns/register
+BenchmarkWSSLE/ALow/2_parties      	       1	 127966508 ns/op	  33916914 ns/aggregate	  71546842 ns/elect	  22500395 ns/register
+BenchmarkWSSLE/ALow/2_parties      	       1	 126303930 ns/op	  33375107 ns/aggregate	  70569277 ns/elect	  22357781 ns/register
+BenchmarkWSSLE/ALow/2_parties      	       1	 126271404 ns/op	  33408340 ns/aggregate	  70588809 ns/elect	  22272125 ns/register
+BenchmarkWSSLE/ALow/2_parties      	       1	 129495458 ns/op	  36773451 ns/aggregate	  70520965 ns/elect	  22199272 ns/register
+BenchmarkWSSLE/ALow/2_parties      	       1	 126158680 ns/op	  33323025 ns/aggregate	  70452334 ns/elect	  22381503 ns/register
+BenchmarkWSSLE/ALow/2_parties      	       1	 126184172 ns/op	  34453814 ns/aggregate	  70387989 ns/elect	  21340905 ns/register
+BenchmarkWSSLE/ALow/2_parties      	       1	 126161112 ns/op	  33275424 ns/aggregate	  70561902 ns/elect	  22322281 ns/register
+BenchmarkWSSLE/ALow/2_parties      	       1	 126129399 ns/op	  33332860 ns/aggregate	  70448416 ns/elect	  22346581 ns/register
+BenchmarkWSSLE/ALow/4_parties      	       1	 169254049 ns/op	  74624248 ns/aggregate	  72486295 ns/elect	  22140529 ns/register
+BenchmarkWSSLE/ALow/4_parties      	       1	 166795168 ns/op	  74292769 ns/aggregate	  70938168 ns/elect	  21561850 ns/register
+BenchmarkWSSLE/ALow/4_parties      	       1	 166578656 ns/op	  74142899 ns/aggregate	  70976118 ns/elect	  21457528 ns/register
+BenchmarkWSSLE/ALow/4_parties      	       1	 169041860 ns/op	  73240471 ns/aggregate	  73338965 ns/elect	  22459820 ns/register
+BenchmarkWSSLE/ALow/4_parties      	       1	 166579112 ns/op	  73314880 ns/aggregate	  70699233 ns/elect	  22562715 ns/register
+BenchmarkWSSLE/ALow/4_parties      	       1	 166594957 ns/op	  73336128 ns/aggregate	  70698548 ns/elect	  22557983 ns/register
+BenchmarkWSSLE/ALow/4_parties      	       1	 166269347 ns/op	  73294865 ns/aggregate	  70619635 ns/elect	  22352871 ns/register
+BenchmarkWSSLE/ALow/4_parties      	       1	 166041776 ns/op	  73172216 ns/aggregate	  70631515 ns/elect	  22235396 ns/register
+BenchmarkWSSLE/ALow/4_parties      	       1	 169319456 ns/op	  76194685 ns/aggregate	  70589400 ns/elect	  22533783 ns/register
+BenchmarkWSSLE/ALow/4_parties      	       1	 166484001 ns/op	  73393386 ns/aggregate	  70609554 ns/elect	  22479399 ns/register
+BenchmarkWSSLE/ALow/8_parties      	       1	 250227468 ns/op	 154264397 ns/aggregate	  71619063 ns/elect	  24340897 ns/register
+BenchmarkWSSLE/ALow/8_parties      	       1	 249703338 ns/op	 155276299 ns/aggregate	  71910338 ns/elect	  22513923 ns/register
+BenchmarkWSSLE/ALow/8_parties      	       1	 250766535 ns/op	 154493639 ns/aggregate	  73662517 ns/elect	  22607972 ns/register
+BenchmarkWSSLE/ALow/8_parties      	       1	 248639245 ns/op	 155303274 ns/aggregate	  70616721 ns/elect	  22717253 ns/register
+BenchmarkWSSLE/ALow/8_parties      	       1	 247061510 ns/op	 155001979 ns/aggregate	  70750165 ns/elect	  21307206 ns/register
+BenchmarkWSSLE/ALow/8_parties      	       1	 250692159 ns/op	 156119510 ns/aggregate	  73289843 ns/elect	  21280478 ns/register
+BenchmarkWSSLE/ALow/8_parties      	       1	 247400764 ns/op	 155243739 ns/aggregate	  70705447 ns/elect	  21449182 ns/register
+BenchmarkWSSLE/ALow/8_parties      	       1	 248262708 ns/op	 156297676 ns/aggregate	  70623087 ns/elect	  21339727 ns/register
+BenchmarkWSSLE/ALow/8_parties      	       1	 250636845 ns/op	 156594211 ns/aggregate	  71727135 ns/elect	  22313296 ns/register
+BenchmarkWSSLE/ALow/8_parties      	       1	 247324675 ns/op	 155280204 ns/aggregate	  70802121 ns/elect	  21240511 ns/register
+BenchmarkWSSLE/ALow/16_parties     	       1	 408669572 ns/op	 315683692 ns/aggregate	  71574624 ns/elect	  21408195 ns/register
+BenchmarkWSSLE/ALow/16_parties     	       1	 416543589 ns/op	 320285559 ns/aggregate	  70885019 ns/elect	  25370215 ns/register
+BenchmarkWSSLE/ALow/16_parties     	       1	 411955183 ns/op	 316082950 ns/aggregate	  73462604 ns/elect	  22407080 ns/register
+BenchmarkWSSLE/ALow/16_parties     	       1	 411754098 ns/op	 318327043 ns/aggregate	  71006563 ns/elect	  22418334 ns/register
+BenchmarkWSSLE/ALow/16_parties     	       1	 413129954 ns/op	 319769586 ns/aggregate	  70669723 ns/elect	  22688310 ns/register
+BenchmarkWSSLE/ALow/16_parties     	       1	 410121046 ns/op	 316768722 ns/aggregate	  70842836 ns/elect	  22507276 ns/register
+BenchmarkWSSLE/ALow/16_parties     	       1	 413632481 ns/op	 321548757 ns/aggregate	  70600452 ns/elect	  21481013 ns/register
+BenchmarkWSSLE/ALow/16_parties     	       1	 410248027 ns/op	 317022832 ns/aggregate	  70798078 ns/elect	  22424872 ns/register
+BenchmarkWSSLE/ALow/16_parties     	       1	 413315993 ns/op	 320916055 ns/aggregate	  70877541 ns/elect	  21520251 ns/register
+BenchmarkWSSLE/ALow/16_parties     	       1	 410218322 ns/op	 316963101 ns/aggregate	  70668195 ns/elect	  22584712 ns/register
+BenchmarkWSSLE/ALow/32_parties     	       1	 734102142 ns/op	 640958465 ns/aggregate	  71757280 ns/elect	  21382790 ns/register
+BenchmarkWSSLE/ALow/32_parties     	       1	 744974548 ns/op	 651105116 ns/aggregate	  71091374 ns/elect	  22775358 ns/register
+BenchmarkWSSLE/ALow/32_parties     	       1	 736539231 ns/op	 642949995 ns/aggregate	  71079209 ns/elect	  22507160 ns/register
+BenchmarkWSSLE/ALow/32_parties     	       1	 740519009 ns/op	 646982136 ns/aggregate	  70912158 ns/elect	  22622248 ns/register
+BenchmarkWSSLE/ALow/32_parties     	       1	 738293619 ns/op	 644621281 ns/aggregate	  70961919 ns/elect	  22707966 ns/register
+BenchmarkWSSLE/ALow/32_parties     	       1	 739902693 ns/op	 646161417 ns/aggregate	  71021276 ns/elect	  22717203 ns/register
+BenchmarkWSSLE/ALow/32_parties     	       1	 739186120 ns/op	 645639302 ns/aggregate	  70912428 ns/elect	  22631268 ns/register
+BenchmarkWSSLE/ALow/32_parties     	       1	 737887177 ns/op	 644377093 ns/aggregate	  70898793 ns/elect	  22608421 ns/register
+BenchmarkWSSLE/ALow/32_parties     	       1	 738758305 ns/op	 645358706 ns/aggregate	  70844242 ns/elect	  22552523 ns/register
+BenchmarkWSSLE/ALow/32_parties     	       1	 738518605 ns/op	 645125057 ns/aggregate	  70744474 ns/elect	  22646402 ns/register
+BenchmarkWSSLE/ALow/64_parties     	       1	1386182116 ns/op	1289971685 ns/aggregate	  73307635 ns/elect	  22899304 ns/register
+BenchmarkWSSLE/ALow/64_parties     	       1	1402586092 ns/op	1308420814 ns/aggregate	  71306647 ns/elect	  22855979 ns/register
+BenchmarkWSSLE/ALow/64_parties     	       1	1389657484 ns/op	1294924408 ns/aggregate	  72228938 ns/elect	  22501766 ns/register
+BenchmarkWSSLE/ALow/64_parties     	       1	1392596901 ns/op	1294971696 ns/aggregate	  72366253 ns/elect	  25256353 ns/register
+BenchmarkWSSLE/ALow/64_parties     	       1	1391876896 ns/op	1298000752 ns/aggregate	  71115823 ns/elect	  22757881 ns/register
+BenchmarkWSSLE/ALow/64_parties     	       1	1394510159 ns/op	1299278463 ns/aggregate	  72341163 ns/elect	  22888125 ns/register
+BenchmarkWSSLE/ALow/64_parties     	       1	1391523867 ns/op	1297576187 ns/aggregate	  71181985 ns/elect	  22762879 ns/register
+BenchmarkWSSLE/ALow/64_parties     	       1	1392858654 ns/op	1298708190 ns/aggregate	  71277548 ns/elect	  22870008 ns/register
+BenchmarkWSSLE/ALow/64_parties     	       1	1390550164 ns/op	1296393544 ns/aggregate	  72411896 ns/elect	  21741567 ns/register
+BenchmarkWSSLE/ALow/64_parties     	       1	1387747708 ns/op	1293524869 ns/aggregate	  71213799 ns/elect	  23006224 ns/register
+BenchmarkWSSLE/ALow/128_parties    	       1	2702700089 ns/op	2601205091 ns/aggregate	  76697387 ns/elect	  24794419 ns/register
+BenchmarkWSSLE/ALow/128_parties    	       1	2691544161 ns/op	2594075628 ns/aggregate	  74623447 ns/elect	  22842110 ns/register
+BenchmarkWSSLE/ALow/128_parties    	       1	2688799397 ns/op	2591464896 ns/aggregate	  74571384 ns/elect	  22760056 ns/register
+BenchmarkWSSLE/ALow/128_parties    	       1	2707523048 ns/op	2609967097 ns/aggregate	  74604012 ns/elect	  22948593 ns/register
+BenchmarkWSSLE/ALow/128_parties    	       1	2764344592 ns/op	2660775734 ns/aggregate	  80692890 ns/elect	  22870577 ns/register
+BenchmarkWSSLE/ALow/128_parties    	       1	2793423718 ns/op	2693606423 ns/aggregate	  74508967 ns/elect	  25305445 ns/register
+BenchmarkWSSLE/ALow/128_parties    	       1	2828646222 ns/op	2731223430 ns/aggregate	  74153591 ns/elect	  23265953 ns/register
+BenchmarkWSSLE/ALow/128_parties    	       1	2693024126 ns/op	2595382907 ns/aggregate	  74783598 ns/elect	  22854600 ns/register
+BenchmarkWSSLE/ALow/128_parties    	       1	2690845740 ns/op	2593348554 ns/aggregate	  74598647 ns/elect	  22895178 ns/register
+BenchmarkWSSLE/ALow/128_parties    	       1	2692321586 ns/op	2594786165 ns/aggregate	  74601611 ns/elect	  22930957 ns/register
+BenchmarkWSSLE/ALow/256_parties    	       1	5252673195 ns/op	5156319258 ns/aggregate	  73453401 ns/elect	  22897403 ns/register
+BenchmarkWSSLE/ALow/256_parties    	       1	5247644127 ns/op	5154449762 ns/aggregate	  71298276 ns/elect	  21893179 ns/register
+BenchmarkWSSLE/ALow/256_parties    	       1	5308568457 ns/op	5210887599 ns/aggregate	  74746997 ns/elect	  22927948 ns/register
+BenchmarkWSSLE/ALow/256_parties    	       1	5453309767 ns/op	5353133459 ns/aggregate	  76443845 ns/elect	  23729961 ns/register
+BenchmarkWSSLE/ALow/256_parties    	       1	5371991634 ns/op	5277194785 ns/aggregate	  71342390 ns/elect	  23451452 ns/register
+BenchmarkWSSLE/ALow/256_parties    	       1	5494792210 ns/op	5400720195 ns/aggregate	  72120786 ns/elect	  21947568 ns/register
+BenchmarkWSSLE/ALow/256_parties    	       1	5244135143 ns/op	5150810775 ns/aggregate	  71489832 ns/elect	  21831340 ns/register
+BenchmarkWSSLE/ALow/256_parties    	       1	5244462820 ns/op	5151317046 ns/aggregate	  71305910 ns/elect	  21836764 ns/register
+BenchmarkWSSLE/ALow/256_parties    	       1	5257566499 ns/op	5164360208 ns/aggregate	  71354544 ns/elect	  21848506 ns/register
+BenchmarkWSSLE/ALow/256_parties    	       1	5245352417 ns/op	5152063948 ns/aggregate	  71356938 ns/elect	  21928029 ns/register
+BenchmarkWSSLE/ALow/512_parties    	       1	10719281327 ns/op	10617135513 ns/aggregate	  78850150 ns/elect	  23290987 ns/register
+BenchmarkWSSLE/ALow/512_parties    	       1	10658879513 ns/op	10562953846 ns/aggregate	  72236062 ns/elect	  23686492 ns/register
+BenchmarkWSSLE/ALow/512_parties    	       1	10612074904 ns/op	10518034066 ns/aggregate	  72094671 ns/elect	  21942822 ns/register
+BenchmarkWSSLE/ALow/512_parties    	       1	10777868232 ns/op	10683832358 ns/aggregate	  72032701 ns/elect	  21999608 ns/register
+BenchmarkWSSLE/ALow/512_parties    	       1	10424775954 ns/op	10331471685 ns/aggregate	  71359671 ns/elect	  21941080 ns/register
+BenchmarkWSSLE/ALow/512_parties    	       1	10404784198 ns/op	10311611556 ns/aggregate	  71333205 ns/elect	  21836091 ns/register
+BenchmarkWSSLE/ALow/512_parties    	       1	10404776046 ns/op	10311533985 ns/aggregate	  71417160 ns/elect	  21821530 ns/register
+BenchmarkWSSLE/ALow/512_parties    	       1	10417089962 ns/op	10323758313 ns/aggregate	  71448664 ns/elect	  21879651 ns/register
+BenchmarkWSSLE/ALow/512_parties    	       1	10425184696 ns/op	10331242555 ns/aggregate	  72057020 ns/elect	  21879323 ns/register
+BenchmarkWSSLE/ALow/512_parties    	       1	10571750158 ns/op	10471090829 ns/aggregate	  76898545 ns/elect	  23757910 ns/register
+BenchmarkWSSLE/ALow/1024_parties   	       1	21250559439 ns/op	21153938780 ns/aggregate	  73541653 ns/elect	  23075475 ns/register
+BenchmarkWSSLE/ALow/1024_parties   	       1	21284853566 ns/op	21188699715 ns/aggregate	  74239892 ns/elect	  21910715 ns/register
+BenchmarkWSSLE/ALow/1024_parties   	       1	21208553463 ns/op	21114353937 ns/aggregate	  72191534 ns/elect	  22003981 ns/register
+BenchmarkWSSLE/ALow/1024_parties   	       1	20733746416 ns/op	20640464595 ns/aggregate	  71450184 ns/elect	  21827998 ns/register
+BenchmarkWSSLE/ALow/1024_parties   	       1	20753019719 ns/op	20659474635 ns/aggregate	  71575671 ns/elect	  21966082 ns/register
+BenchmarkWSSLE/ALow/1024_parties   	       1	21073447716 ns/op	20971428450 ns/aggregate	  80131518 ns/elect	  21882163 ns/register
+BenchmarkWSSLE/ALow/1024_parties   	       1	21530067846 ns/op	21434568791 ns/aggregate	  71514513 ns/elect	  23981340 ns/register
+BenchmarkWSSLE/ALow/1024_parties   	       1	21620384673 ns/op	21525835006 ns/aggregate	  72120066 ns/elect	  22426326 ns/register
+BenchmarkWSSLE/ALow/1024_parties   	       1	21060807818 ns/op	20967364834 ns/aggregate	  71456555 ns/elect	  21983403 ns/register
+BenchmarkWSSLE/ALow/1024_parties   	       1	20915737777 ns/op	20814970802 ns/aggregate	  78775451 ns/elect	  21986356 ns/register
+BenchmarkWSSLE/ALow/2048_parties   	       1	43342502705 ns/op	43237912516 ns/aggregate	  81496543 ns/elect	  23086947 ns/register
+BenchmarkWSSLE/ALow/2048_parties   	       1	43598890454 ns/op	43502605073 ns/aggregate	  72152298 ns/elect	  24128984 ns/register
+BenchmarkWSSLE/ALow/2048_parties   	       1	43769690961 ns/op	43669260201 ns/aggregate	  78151018 ns/elect	  22274056 ns/register
+BenchmarkWSSLE/ALow/2048_parties   	       1	44084812696 ns/op	43988509574 ns/aggregate	  71984648 ns/elect	  24314750 ns/register
+BenchmarkWSSLE/ALow/2048_parties   	       1	44800047375 ns/op	44698186621 ns/aggregate	  79503244 ns/elect	  22351618 ns/register
+BenchmarkWSSLE/ALow/2048_parties   	       1	43705487944 ns/op	43603170431 ns/aggregate	  77983873 ns/elect	  24327406 ns/register
+BenchmarkWSSLE/ALow/2048_parties   	       1	43772981620 ns/op	43677466901 ns/aggregate	  71335825 ns/elect	  24175689 ns/register
+BenchmarkWSSLE/ALow/2048_parties   	       1	43776430099 ns/op	43674861018 ns/aggregate	  78081901 ns/elect	  23480878 ns/register
+BenchmarkWSSLE/ALow/2048_parties   	       1	44105515493 ns/op	44008354380 ns/aggregate	  72809177 ns/elect	  24348919 ns/register
+BenchmarkWSSLE/ALow/2048_parties   	       1	44806645092 ns/op	44706812962 ns/aggregate	  77415773 ns/elect	  22409864 ns/register
+BenchmarkWSSLE/BLow/2_parties      	       1	  65054658 ns/op	  20573338 ns/aggregate	  29504194 ns/elect	  14973899 ns/register
+BenchmarkWSSLE/BLow/2_parties      	       1	  64530459 ns/op	  18877323 ns/aggregate	  29750808 ns/elect	  15899604 ns/register
+BenchmarkWSSLE/BLow/2_parties      	       1	  62774868 ns/op	  18694670 ns/aggregate	  29730496 ns/elect	  14347477 ns/register
+BenchmarkWSSLE/BLow/2_parties      	       1	  62054832 ns/op	  18433947 ns/aggregate	  29322997 ns/elect	  14296410 ns/register
+BenchmarkWSSLE/BLow/2_parties      	       1	  61705281 ns/op	  18357895 ns/aggregate	  29135868 ns/elect	  14209922 ns/register
+BenchmarkWSSLE/BLow/2_parties      	       1	  60401716 ns/op	  18305363 ns/aggregate	  27949969 ns/elect	  14145142 ns/register
+BenchmarkWSSLE/BLow/2_parties      	       1	  60537375 ns/op	  18249045 ns/aggregate	  28019932 ns/elect	  14266823 ns/register
+BenchmarkWSSLE/BLow/2_parties      	       1	  62630297 ns/op	  19393012 ns/aggregate	  27971815 ns/elect	  15264122 ns/register
+BenchmarkWSSLE/BLow/2_parties      	       1	  60435186 ns/op	  18251714 ns/aggregate	  27969927 ns/elect	  14211838 ns/register
+BenchmarkWSSLE/BLow/2_parties      	       1	  60274651 ns/op	  18208669 ns/aggregate	  27894212 ns/elect	  14170259 ns/register
+BenchmarkWSSLE/BLow/4_parties      	       1	  85433681 ns/op	  39655491 ns/aggregate	  31287321 ns/elect	  14488514 ns/register
+BenchmarkWSSLE/BLow/4_parties      	       1	  82262649 ns/op	  38318403 ns/aggregate	  28469599 ns/elect	  15472720 ns/register
+BenchmarkWSSLE/BLow/4_parties      	       1	  84159554 ns/op	  40552611 ns/aggregate	  28286768 ns/elect	  15318201 ns/register
+BenchmarkWSSLE/BLow/4_parties      	       1	  81860713 ns/op	  39305284 ns/aggregate	  28268918 ns/elect	  14284775 ns/register
+BenchmarkWSSLE/BLow/4_parties      	       1	  81850369 ns/op	  39384778 ns/aggregate	  28198256 ns/elect	  14265940 ns/register
+BenchmarkWSSLE/BLow/4_parties      	       1	  81992578 ns/op	  39369715 ns/aggregate	  28286868 ns/elect	  14334634 ns/register
+BenchmarkWSSLE/BLow/4_parties      	       1	  81857043 ns/op	  39345340 ns/aggregate	  28249517 ns/elect	  14260719 ns/register
+BenchmarkWSSLE/BLow/4_parties      	       1	  81927915 ns/op	  39368949 ns/aggregate	  28287547 ns/elect	  14269997 ns/register
+BenchmarkWSSLE/BLow/4_parties      	       1	  84334946 ns/op	  41715600 ns/aggregate	  28248411 ns/elect	  14369442 ns/register
+BenchmarkWSSLE/BLow/4_parties      	       1	  82015364 ns/op	  39443026 ns/aggregate	  28235136 ns/elect	  14335733 ns/register
+BenchmarkWSSLE/BLow/8_parties      	       1	 126557120 ns/op	  80883841 ns/aggregate	  31205765 ns/elect	  14465248 ns/register
+BenchmarkWSSLE/BLow/8_parties      	       1	 124618091 ns/op	  81575969 ns/aggregate	  28615389 ns/elect	  14424869 ns/register
+BenchmarkWSSLE/BLow/8_parties      	       1	 124647125 ns/op	  81627468 ns/aggregate	  28617836 ns/elect	  14399765 ns/register
+BenchmarkWSSLE/BLow/8_parties      	       1	 124494598 ns/op	  81586160 ns/aggregate	  28528648 ns/elect	  14378019 ns/register
+BenchmarkWSSLE/BLow/8_parties      	       1	 124597166 ns/op	  80610631 ns/aggregate	  28529991 ns/elect	  15454610 ns/register
+BenchmarkWSSLE/BLow/8_parties      	       1	 126701219 ns/op	  83806184 ns/aggregate	  28535373 ns/elect	  14357775 ns/register
+BenchmarkWSSLE/BLow/8_parties      	       1	 124635402 ns/op	  81752711 ns/aggregate	  28439697 ns/elect	  14441109 ns/register
+BenchmarkWSSLE/BLow/8_parties      	       1	 124606017 ns/op	  80717885 ns/aggregate	  28446401 ns/elect	  15439985 ns/register
+BenchmarkWSSLE/BLow/8_parties      	       1	 124531758 ns/op	  81758642 ns/aggregate	  28494848 ns/elect	  14276534 ns/register
+BenchmarkWSSLE/BLow/8_parties      	       1	 126708033 ns/op	  83925680 ns/aggregate	  28475173 ns/elect	  14305486 ns/register
+BenchmarkWSSLE/BLow/16_parties     	       1	 211408486 ns/op	 167965242 ns/aggregate	  29026205 ns/elect	  14414026 ns/register
+BenchmarkWSSLE/BLow/16_parties     	       1	 210274513 ns/op	 166093485 ns/aggregate	  28677281 ns/elect	  15501705 ns/register
+BenchmarkWSSLE/BLow/16_parties     	       1	 212205115 ns/op	 167043600 ns/aggregate	  30817286 ns/elect	  14342441 ns/register
+BenchmarkWSSLE/BLow/16_parties     	       1	 210998825 ns/op	 168099130 ns/aggregate	  28539868 ns/elect	  14358248 ns/register
+BenchmarkWSSLE/BLow/16_parties     	       1	 209939760 ns/op	 167044349 ns/aggregate	  28594399 ns/elect	  14299194 ns/register
+BenchmarkWSSLE/BLow/16_parties     	       1	 212266626 ns/op	 168309440 ns/aggregate	  28499267 ns/elect	  15456293 ns/register
+BenchmarkWSSLE/BLow/16_parties     	       1	 209950851 ns/op	 166097976 ns/aggregate	  28481951 ns/elect	  15369374 ns/register
+BenchmarkWSSLE/BLow/16_parties     	       1	 211028129 ns/op	 168208437 ns/aggregate	  28519101 ns/elect	  14299051 ns/register
+BenchmarkWSSLE/BLow/16_parties     	       1	 212110663 ns/op	 169223917 ns/aggregate	  28601769 ns/elect	  14283053 ns/register
+BenchmarkWSSLE/BLow/16_parties     	       1	 210610019 ns/op	 167525444 ns/aggregate	  28542744 ns/elect	  14539852 ns/register
+BenchmarkWSSLE/BLow/32_parties     	       1	 382207437 ns/op	 338709478 ns/aggregate	  29086247 ns/elect	  14409073 ns/register
+BenchmarkWSSLE/BLow/32_parties     	       1	 385848222 ns/op	 341637356 ns/aggregate	  28652049 ns/elect	  15556330 ns/register
+BenchmarkWSSLE/BLow/32_parties     	       1	 384008872 ns/op	 340939337 ns/aggregate	  28756143 ns/elect	  14311011 ns/register
+BenchmarkWSSLE/BLow/32_parties     	       1	 385817288 ns/op	 342788424 ns/aggregate	  28528451 ns/elect	  14498142 ns/register
+BenchmarkWSSLE/BLow/32_parties     	       1	 382804943 ns/op	 338746823 ns/aggregate	  29728501 ns/elect	  14326872 ns/register
+BenchmarkWSSLE/BLow/32_parties     	       1	 383766739 ns/op	 338588196 ns/aggregate	  28563785 ns/elect	  16612568 ns/register
+BenchmarkWSSLE/BLow/32_parties     	       1	 385858236 ns/op	 342984356 ns/aggregate	  28546682 ns/elect	  14324921 ns/register
+BenchmarkWSSLE/BLow/32_parties     	       1	 403450458 ns/op	 360562982 ns/aggregate	  28560316 ns/elect	  14324999 ns/register
+BenchmarkWSSLE/BLow/32_parties     	       1	 382803801 ns/op	 338847452 ns/aggregate	  28511054 ns/elect	  15442832 ns/register
+BenchmarkWSSLE/BLow/32_parties     	       1	 384691920 ns/op	 341840248 ns/aggregate	  28544308 ns/elect	  14304978 ns/register
+BenchmarkWSSLE/BLow/64_parties     	       1	 723611293 ns/op	 679904121 ns/aggregate	  29267434 ns/elect	  14436216 ns/register
+BenchmarkWSSLE/BLow/64_parties     	       1	 738390324 ns/op	 693968162 ns/aggregate	  28814655 ns/elect	  15604570 ns/register
+BenchmarkWSSLE/BLow/64_parties     	       1	 726617437 ns/op	 682427721 ns/aggregate	  28689458 ns/elect	  15497926 ns/register
+BenchmarkWSSLE/BLow/64_parties     	       1	 730554692 ns/op	 687534130 ns/aggregate	  28543931 ns/elect	  14473859 ns/register
+BenchmarkWSSLE/BLow/64_parties     	       1	 729800317 ns/op	 686691045 ns/aggregate	  28674394 ns/elect	  14432393 ns/register
+BenchmarkWSSLE/BLow/64_parties     	       1	 727788112 ns/op	 683635745 ns/aggregate	  28541585 ns/elect	  15608028 ns/register
+BenchmarkWSSLE/BLow/64_parties     	       1	 727580245 ns/op	 683412653 ns/aggregate	  28571654 ns/elect	  15593778 ns/register
+BenchmarkWSSLE/BLow/64_parties     	       1	 728005883 ns/op	 683986314 ns/aggregate	  28561807 ns/elect	  15455267 ns/register
+BenchmarkWSSLE/BLow/64_parties     	       1	 728250525 ns/op	 684098529 ns/aggregate	  28583771 ns/elect	  15565612 ns/register
+BenchmarkWSSLE/BLow/64_parties     	       1	 727497798 ns/op	 684452074 ns/aggregate	  28553419 ns/elect	  14489624 ns/register
+BenchmarkWSSLE/BLow/128_parties    	       1	1411262729 ns/op	1366641016 ns/aggregate	  30197093 ns/elect	  14421169 ns/register
+BenchmarkWSSLE/BLow/128_parties    	       1	1419130640 ns/op	1374547120 ns/aggregate	  28855392 ns/elect	  15725292 ns/register
+BenchmarkWSSLE/BLow/128_parties    	       1	1419812714 ns/op	1375239534 ns/aggregate	  29009959 ns/elect	  15560483 ns/register
+BenchmarkWSSLE/BLow/128_parties    	       1	1455970804 ns/op	1408856832 ns/aggregate	  32475058 ns/elect	  14633495 ns/register
+BenchmarkWSSLE/BLow/128_parties    	       1	1491609694 ns/op	1446901792 ns/aggregate	  28881122 ns/elect	  15823945 ns/register
+BenchmarkWSSLE/BLow/128_parties    	       1	1507758473 ns/op	1462863840 ns/aggregate	  28982011 ns/elect	  15909517 ns/register
+BenchmarkWSSLE/BLow/128_parties    	       1	1429526760 ns/op	1386029369 ns/aggregate	  28885154 ns/elect	  14609255 ns/register
+BenchmarkWSSLE/BLow/128_parties    	       1	1418888591 ns/op	1375462007 ns/aggregate	  28808762 ns/elect	  14614598 ns/register
+BenchmarkWSSLE/BLow/128_parties    	       1	1418616092 ns/op	1375035913 ns/aggregate	  28938525 ns/elect	  14638447 ns/register
+BenchmarkWSSLE/BLow/128_parties    	       1	1418136593 ns/op	1374716674 ns/aggregate	  28727841 ns/elect	  14689356 ns/register
+BenchmarkWSSLE/BLow/256_parties    	       1	2807271849 ns/op	2761819329 ns/aggregate	  30037110 ns/elect	  15411851 ns/register
+BenchmarkWSSLE/BLow/256_parties    	       1	2813911394 ns/op	2770241293 ns/aggregate	  28911613 ns/elect	  14755509 ns/register
+BenchmarkWSSLE/BLow/256_parties    	       1	2803514500 ns/op	2758957284 ns/aggregate	  28949604 ns/elect	  15604538 ns/register
+BenchmarkWSSLE/BLow/256_parties    	       1	2800916039 ns/op	2757399473 ns/aggregate	  28886790 ns/elect	  14626353 ns/register
+BenchmarkWSSLE/BLow/256_parties    	       1	2800588113 ns/op	2755943985 ns/aggregate	  28916276 ns/elect	  15724577 ns/register
+BenchmarkWSSLE/BLow/256_parties    	       1	2799973848 ns/op	2756447320 ns/aggregate	  28847831 ns/elect	  14675856 ns/register
+BenchmarkWSSLE/BLow/256_parties    	       1	2799364072 ns/op	2755879620 ns/aggregate	  28798479 ns/elect	  14682523 ns/register
+BenchmarkWSSLE/BLow/256_parties    	       1	2797215722 ns/op	2752570710 ns/aggregate	  28889006 ns/elect	  15753284 ns/register
+BenchmarkWSSLE/BLow/256_parties    	       1	2795373720 ns/op	2750804225 ns/aggregate	  28838545 ns/elect	  15728020 ns/register
+BenchmarkWSSLE/BLow/256_parties    	       1	2796915663 ns/op	2752632904 ns/aggregate	  28886809 ns/elect	  15392899 ns/register
+BenchmarkWSSLE/BLow/512_parties    	       1	5934712638 ns/op	5885042017 ns/aggregate	  34219333 ns/elect	  15446564 ns/register
+BenchmarkWSSLE/BLow/512_parties    	       1	5647732045 ns/op	5602669423 ns/aggregate	  29194959 ns/elect	  15863815 ns/register
+BenchmarkWSSLE/BLow/512_parties    	       1	5916998808 ns/op	5872795688 ns/aggregate	  29526979 ns/elect	  14672905 ns/register
+BenchmarkWSSLE/BLow/512_parties    	       1	5562598445 ns/op	5517812218 ns/aggregate	  30082369 ns/elect	  14700507 ns/register
+BenchmarkWSSLE/BLow/512_parties    	       1	5505087319 ns/op	5460413455 ns/aggregate	  28917569 ns/elect	  15753214 ns/register
+BenchmarkWSSLE/BLow/512_parties    	       1	5492885738 ns/op	5449248418 ns/aggregate	  28902766 ns/elect	  14731260 ns/register
+BenchmarkWSSLE/BLow/512_parties    	       1	5511118537 ns/op	5466760120 ns/aggregate	  29636206 ns/elect	  14719190 ns/register
+BenchmarkWSSLE/BLow/512_parties    	       1	5493810298 ns/op	5450254568 ns/aggregate	  28831802 ns/elect	  14720098 ns/register
+BenchmarkWSSLE/BLow/512_parties    	       1	5507227381 ns/op	5461600520 ns/aggregate	  30914311 ns/elect	  14706778 ns/register
+BenchmarkWSSLE/BLow/512_parties    	       1	5695280868 ns/op	5648624445 ns/aggregate	  30757576 ns/elect	  15895372 ns/register
+BenchmarkWSSLE/BLow/1024_parties   	       1	11710711761 ns/op	11665280311 ns/aggregate	  29950334 ns/elect	  15477441 ns/register
+BenchmarkWSSLE/BLow/1024_parties   	       1	11008150113 ns/op	10964401812 ns/aggregate	  28924094 ns/elect	  14820683 ns/register
+BenchmarkWSSLE/BLow/1024_parties   	       1	10959421289 ns/op	10915655450 ns/aggregate	  29017256 ns/elect	  14744533 ns/register
+BenchmarkWSSLE/BLow/1024_parties   	       1	10951426396 ns/op	10907837270 ns/aggregate	  28904936 ns/elect	  14680258 ns/register
+BenchmarkWSSLE/BLow/1024_parties   	       1	11103687633 ns/op	11056444084 ns/aggregate	  32544225 ns/elect	  14693782 ns/register
+BenchmarkWSSLE/BLow/1024_parties   	       1	11312080008 ns/op	11267214325 ns/aggregate	  28942374 ns/elect	  15919116 ns/register
+BenchmarkWSSLE/BLow/1024_parties   	       1	11308919547 ns/op	11265044895 ns/aggregate	  28939871 ns/elect	  14931031 ns/register
+BenchmarkWSSLE/BLow/1024_parties   	       1	11155075063 ns/op	11111428356 ns/aggregate	  28902524 ns/elect	  14740597 ns/register
+BenchmarkWSSLE/BLow/1024_parties   	       1	11336914176 ns/op	11293211051 ns/aggregate	  28994042 ns/elect	  14705380 ns/register
+BenchmarkWSSLE/BLow/1024_parties   	       1	11288635941 ns/op	11244741951 ns/aggregate	  29199157 ns/elect	  14691411 ns/register
+BenchmarkWSSLE/BLow/2048_parties   	       1	23505526427 ns/op	23456966218 ns/aggregate	  33119283 ns/elect	  15436235 ns/register
+BenchmarkWSSLE/BLow/2048_parties   	       1	23004119915 ns/op	22958844320 ns/aggregate	  29418713 ns/elect	  15853020 ns/register
+BenchmarkWSSLE/BLow/2048_parties   	       1	22516414477 ns/op	22468522590 ns/aggregate	  33059370 ns/elect	  14827571 ns/register
+BenchmarkWSSLE/BLow/2048_parties   	       1	22863873932 ns/op	22818662095 ns/aggregate	  29366612 ns/elect	  15841727 ns/register
+BenchmarkWSSLE/BLow/2048_parties   	       1	22724499796 ns/op	22679674171 ns/aggregate	  29005722 ns/elect	  15816208 ns/register
+BenchmarkWSSLE/BLow/2048_parties   	       1	23354332279 ns/op	23310276193 ns/aggregate	  29232206 ns/elect	  14820190 ns/register
+BenchmarkWSSLE/BLow/2048_parties   	       1	22119768189 ns/op	22069635284 ns/aggregate	  35322863 ns/elect	  14803051 ns/register
+BenchmarkWSSLE/BLow/2048_parties   	       1	23260237494 ns/op	23215235864 ns/aggregate	  28947966 ns/elect	  16049970 ns/register
+BenchmarkWSSLE/BLow/2048_parties   	       1	22973914545 ns/op	22929619413 ns/aggregate	  29253766 ns/elect	  15037509 ns/register
+BenchmarkWSSLE/BLow/2048_parties   	       1	22505530136 ns/op	22458038681 ns/aggregate	  32733995 ns/elect	  14752394 ns/register
+BenchmarkWSSLE/CLow/2_parties      	       1	  27537318 ns/op	   8053361 ns/aggregate	  13246604 ns/elect	   6234167 ns/register
+BenchmarkWSSLE/CLow/2_parties      	       1	  29654161 ns/op	   8963966 ns/aggregate	  14244159 ns/elect	   6443486 ns/register
+BenchmarkWSSLE/CLow/2_parties      	       1	  28047467 ns/op	   7817180 ns/aggregate	  14205298 ns/elect	   6023663 ns/register
+BenchmarkWSSLE/CLow/2_parties      	       1	  27351477 ns/op	   8590897 ns/aggregate	  12812224 ns/elect	   5947392 ns/register
+BenchmarkWSSLE/CLow/2_parties      	       1	  27146778 ns/op	   7531677 ns/aggregate	  13721682 ns/elect	   5892455 ns/register
+BenchmarkWSSLE/CLow/2_parties      	       1	  27053780 ns/op	   7482100 ns/aggregate	  13674389 ns/elect	   5896310 ns/register
+BenchmarkWSSLE/CLow/2_parties      	       1	  26926279 ns/op	   7482189 ns/aggregate	  13563086 ns/elect	   5880014 ns/register
+BenchmarkWSSLE/CLow/2_parties      	       1	  26946645 ns/op	   7486539 ns/aggregate	  13566143 ns/elect	   5892980 ns/register
+BenchmarkWSSLE/CLow/2_parties      	       1	  26902251 ns/op	   7479989 ns/aggregate	  13539747 ns/elect	   5881490 ns/register
+BenchmarkWSSLE/CLow/2_parties      	       1	  26876083 ns/op	   8515455 ns/aggregate	  12463531 ns/elect	   5896213 ns/register
+BenchmarkWSSLE/CLow/4_parties      	       1	  40184404 ns/op	  17384457 ns/aggregate	  15541326 ns/elect	   7257146 ns/register
+BenchmarkWSSLE/CLow/4_parties      	       1	  36545979 ns/op	  16658175 ns/aggregate	  13927176 ns/elect	   5959400 ns/register
+BenchmarkWSSLE/CLow/4_parties      	       1	  36259111 ns/op	  17580401 ns/aggregate	  12785040 ns/elect	   5892651 ns/register
+BenchmarkWSSLE/CLow/4_parties      	       1	  36036983 ns/op	  17533839 ns/aggregate	  12594928 ns/elect	   5907064 ns/register
+BenchmarkWSSLE/CLow/4_parties      	       1	  35924829 ns/op	  17455121 ns/aggregate	  12579725 ns/elect	   5889108 ns/register
+BenchmarkWSSLE/CLow/4_parties      	       1	  38477163 ns/op	  20023100 ns/aggregate	  12599706 ns/elect	   5853448 ns/register
+BenchmarkWSSLE/CLow/4_parties      	       1	  35898957 ns/op	  17505325 ns/aggregate	  12531206 ns/elect	   5861395 ns/register
+BenchmarkWSSLE/CLow/4_parties      	       1	  35900238 ns/op	  17459265 ns/aggregate	  12564625 ns/elect	   5875270 ns/register
+BenchmarkWSSLE/CLow/4_parties      	       1	  35804908 ns/op	  17405270 ns/aggregate	  12513018 ns/elect	   5885671 ns/register
+BenchmarkWSSLE/CLow/4_parties      	       1	  35825261 ns/op	  17438580 ns/aggregate	  12503793 ns/elect	   5881995 ns/register
+BenchmarkWSSLE/CLow/8_parties      	       1	  54216247 ns/op	  34603397 ns/aggregate	  12769501 ns/elect	   6842051 ns/register
+BenchmarkWSSLE/CLow/8_parties      	       1	  54124750 ns/op	  35586242 ns/aggregate	  12665411 ns/elect	   5872017 ns/register
+BenchmarkWSSLE/CLow/8_parties      	       1	  54071295 ns/op	  35506173 ns/aggregate	  12659274 ns/elect	   5904991 ns/register
+BenchmarkWSSLE/CLow/8_parties      	       1	  54006250 ns/op	  35435094 ns/aggregate	  12667880 ns/elect	   5902221 ns/register
+BenchmarkWSSLE/CLow/8_parties      	       1	  54063799 ns/op	  35545992 ns/aggregate	  12609061 ns/elect	   5907574 ns/register
+BenchmarkWSSLE/CLow/8_parties      	       1	  54142643 ns/op	  35646330 ns/aggregate	  12612618 ns/elect	   5882736 ns/register
+BenchmarkWSSLE/CLow/8_parties      	       1	  54084003 ns/op	  35548893 ns/aggregate	  12585075 ns/elect	   5949126 ns/register
+BenchmarkWSSLE/CLow/8_parties      	       1	  56479216 ns/op	  35435064 ns/aggregate	  15161927 ns/elect	   5881027 ns/register
+BenchmarkWSSLE/CLow/8_parties      	       1	  53894886 ns/op	  35430136 ns/aggregate	  12571681 ns/elect	   5892223 ns/register
+BenchmarkWSSLE/CLow/8_parties      	       1	  53980955 ns/op	  35473838 ns/aggregate	  12582772 ns/elect	   5923246 ns/register
+BenchmarkWSSLE/CLow/16_parties     	       1	  91416957 ns/op	  71840089 ns/aggregate	  13565983 ns/elect	   6008703 ns/register
+BenchmarkWSSLE/CLow/16_parties     	       1	  91429216 ns/op	  72444335 ns/aggregate	  12925530 ns/elect	   6057576 ns/register
+BenchmarkWSSLE/CLow/16_parties     	       1	  91339118 ns/op	  72423373 ns/aggregate	  12943730 ns/elect	   5969890 ns/register
+BenchmarkWSSLE/CLow/16_parties     	       1	  90996660 ns/op	  72254185 ns/aggregate	  12832665 ns/elect	   5908296 ns/register
+BenchmarkWSSLE/CLow/16_parties     	       1	  93731407 ns/op	  74980596 ns/aggregate	  12812252 ns/elect	   5937094 ns/register
+BenchmarkWSSLE/CLow/16_parties     	       1	  91087186 ns/op	  72314110 ns/aggregate	  12787099 ns/elect	   5984710 ns/register
+BenchmarkWSSLE/CLow/16_parties     	       1	  91019284 ns/op	  72296136 ns/aggregate	  12773338 ns/elect	   5948426 ns/register
+BenchmarkWSSLE/CLow/16_parties     	       1	  91043669 ns/op	  72362509 ns/aggregate	  12730157 ns/elect	   5949623 ns/register
+BenchmarkWSSLE/CLow/16_parties     	       1	  91040797 ns/op	  72275713 ns/aggregate	  12773194 ns/elect	   5990616 ns/register
+BenchmarkWSSLE/CLow/16_parties     	       1	  91159938 ns/op	  72427479 ns/aggregate	  12769927 ns/elect	   5961137 ns/register
+BenchmarkWSSLE/CLow/32_parties     	       1	 166329270 ns/op	 146368056 ns/aggregate	  13583035 ns/elect	   6375341 ns/register
+BenchmarkWSSLE/CLow/32_parties     	       1	 165805107 ns/op	 146872290 ns/aggregate	  12937131 ns/elect	   5993701 ns/register
+BenchmarkWSSLE/CLow/32_parties     	       1	 165502905 ns/op	 146616276 ns/aggregate	  12933626 ns/elect	   5951530 ns/register
+BenchmarkWSSLE/CLow/32_parties     	       1	 168226680 ns/op	 149386136 ns/aggregate	  12858656 ns/elect	   5980156 ns/register
+BenchmarkWSSLE/CLow/32_parties     	       1	 165808447 ns/op	 146915950 ns/aggregate	  12851080 ns/elect	   6040002 ns/register
+BenchmarkWSSLE/CLow/32_parties     	       1	 165524489 ns/op	 146750280 ns/aggregate	  12784103 ns/elect	   5988687 ns/register
+BenchmarkWSSLE/CLow/32_parties     	       1	 165592587 ns/op	 146821897 ns/aggregate	  12818872 ns/elect	   5949972 ns/register
+BenchmarkWSSLE/CLow/32_parties     	       1	 165651331 ns/op	 146837548 ns/aggregate	  12776119 ns/elect	   6036246 ns/register
+BenchmarkWSSLE/CLow/32_parties     	       1	 168350346 ns/op	 146942594 ns/aggregate	  12836798 ns/elect	   8569152 ns/register
+BenchmarkWSSLE/CLow/32_parties     	       1	 165886952 ns/op	 147063686 ns/aggregate	  12832134 ns/elect	   5989634 ns/register
+BenchmarkWSSLE/CLow/64_parties     	       1	 315128872 ns/op	 295140952 ns/aggregate	  13609777 ns/elect	   6374666 ns/register
+BenchmarkWSSLE/CLow/64_parties     	       1	 323338672 ns/op	 304407330 ns/aggregate	  12928038 ns/elect	   6001323 ns/register
+BenchmarkWSSLE/CLow/64_parties     	       1	 314235453 ns/op	 295303179 ns/aggregate	  12936211 ns/elect	   5993930 ns/register
+BenchmarkWSSLE/CLow/64_parties     	       1	 319136735 ns/op	 300236491 ns/aggregate	  12873948 ns/elect	   6023814 ns/register
+BenchmarkWSSLE/CLow/64_parties     	       1	 315762684 ns/op	 296859137 ns/aggregate	  12865826 ns/elect	   6036127 ns/register
+BenchmarkWSSLE/CLow/64_parties     	       1	 317962800 ns/op	 299146698 ns/aggregate	  12806562 ns/elect	   6007845 ns/register
+BenchmarkWSSLE/CLow/64_parties     	       1	 316326025 ns/op	 297571505 ns/aggregate	  12804775 ns/elect	   5948128 ns/register
+BenchmarkWSSLE/CLow/64_parties     	       1	 314446140 ns/op	 295607136 ns/aggregate	  12824422 ns/elect	   6013058 ns/register
+BenchmarkWSSLE/CLow/64_parties     	       1	 318921721 ns/op	 300191961 ns/aggregate	  12776754 ns/elect	   5951538 ns/register
+BenchmarkWSSLE/CLow/64_parties     	       1	 315561966 ns/op	 296728234 ns/aggregate	  12852353 ns/elect	   5979670 ns/register
+BenchmarkWSSLE/CLow/128_parties    	       1	 616375622 ns/op	 596386502 ns/aggregate	  13602530 ns/elect	   6383387 ns/register
+BenchmarkWSSLE/CLow/128_parties    	       1	 623390733 ns/op	 604367600 ns/aggregate	  12954764 ns/elect	   6066287 ns/register
+BenchmarkWSSLE/CLow/128_parties    	       1	 617548401 ns/op	 598578351 ns/aggregate	  12955552 ns/elect	   6012335 ns/register
+BenchmarkWSSLE/CLow/128_parties    	       1	 616613128 ns/op	 597707319 ns/aggregate	  12879271 ns/elect	   6024373 ns/register
+BenchmarkWSSLE/CLow/128_parties    	       1	 615631746 ns/op	 596760454 ns/aggregate	  12864056 ns/elect	   6004993 ns/register
+BenchmarkWSSLE/CLow/128_parties    	       1	 619367777 ns/op	 600429169 ns/aggregate	  12855608 ns/elect	   6080992 ns/register
+BenchmarkWSSLE/CLow/128_parties    	       1	 617926344 ns/op	 599116275 ns/aggregate	  12821498 ns/elect	   5986558 ns/register
+BenchmarkWSSLE/CLow/128_parties    	       1	 618341179 ns/op	 599478577 ns/aggregate	  12848297 ns/elect	   6012406 ns/register
+BenchmarkWSSLE/CLow/128_parties    	       1	 618807293 ns/op	 599966614 ns/aggregate	  12858831 ns/elect	   5980082 ns/register
+BenchmarkWSSLE/CLow/128_parties    	       1	 634264833 ns/op	 615452190 ns/aggregate	  12831656 ns/elect	   5979293 ns/register
+BenchmarkWSSLE/CLow/256_parties    	       1	1254947802 ns/op	1232640748 ns/aggregate	  13602834 ns/elect	   8700227 ns/register
+BenchmarkWSSLE/CLow/256_parties    	       1	1222463439 ns/op	1203208089 ns/aggregate	  13059387 ns/elect	   6193296 ns/register
+BenchmarkWSSLE/CLow/256_parties    	       1	1221042127 ns/op	1202015841 ns/aggregate	  12980239 ns/elect	   6043905 ns/register
+BenchmarkWSSLE/CLow/256_parties    	       1	1216710214 ns/op	1197637438 ns/aggregate	  12978677 ns/elect	   6092132 ns/register
+BenchmarkWSSLE/CLow/256_parties    	       1	1221128734 ns/op	1202100152 ns/aggregate	  12960416 ns/elect	   6065696 ns/register
+BenchmarkWSSLE/CLow/256_parties    	       1	1219681192 ns/op	1200655613 ns/aggregate	  12930790 ns/elect	   6092344 ns/register
+BenchmarkWSSLE/CLow/256_parties    	       1	1221109845 ns/op	1202054502 ns/aggregate	  12984996 ns/elect	   6067757 ns/register
+BenchmarkWSSLE/CLow/256_parties    	       1	1232970070 ns/op	1213924939 ns/aggregate	  12915282 ns/elect	   6127457 ns/register
+BenchmarkWSSLE/CLow/256_parties    	       1	1218300318 ns/op	1199275429 ns/aggregate	  12943534 ns/elect	   6078926 ns/register
+BenchmarkWSSLE/CLow/256_parties    	       1	1222050760 ns/op	1202907973 ns/aggregate	  12999507 ns/elect	   6140611 ns/register
+BenchmarkWSSLE/CLow/512_parties    	       1	2426894751 ns/op	2406923506 ns/aggregate	  13586171 ns/elect	   6381671 ns/register
+BenchmarkWSSLE/CLow/512_parties    	       1	2411799805 ns/op	2391473030 ns/aggregate	  14181621 ns/elect	   6141868 ns/register
+BenchmarkWSSLE/CLow/512_parties    	       1	2417856907 ns/op	2398698939 ns/aggregate	  13057705 ns/elect	   6097089 ns/register
+BenchmarkWSSLE/CLow/512_parties    	       1	2404230927 ns/op	2383917086 ns/aggregate	  14172969 ns/elect	   6137623 ns/register
+BenchmarkWSSLE/CLow/512_parties    	       1	2413988232 ns/op	2394750869 ns/aggregate	  13037499 ns/elect	   6196407 ns/register
+BenchmarkWSSLE/CLow/512_parties    	       1	2428293607 ns/op	2409099632 ns/aggregate	  13076089 ns/elect	   6114932 ns/register
+BenchmarkWSSLE/CLow/512_parties    	       1	2413285582 ns/op	2392844364 ns/aggregate	  14291501 ns/elect	   6144916 ns/register
+BenchmarkWSSLE/CLow/512_parties    	       1	2507860933 ns/op	2485292484 ns/aggregate	  15850306 ns/elect	   6715128 ns/register
+BenchmarkWSSLE/CLow/512_parties    	       1	2485264889 ns/op	2465765145 ns/aggregate	  13078873 ns/elect	   6417820 ns/register
+BenchmarkWSSLE/CLow/512_parties    	       1	2549379497 ns/op	2529966017 ns/aggregate	  13217870 ns/elect	   6192067 ns/register
+BenchmarkWSSLE/CLow/1024_parties   	       1	4827897521 ns/op	4807909711 ns/aggregate	  13615694 ns/elect	   6368517 ns/register
+BenchmarkWSSLE/CLow/1024_parties   	       1	4768976693 ns/op	4749723824 ns/aggregate	  13024837 ns/elect	   6224712 ns/register
+BenchmarkWSSLE/CLow/1024_parties   	       1	4801245173 ns/op	4782007967 ns/aggregate	  13059753 ns/elect	   6174364 ns/register
+BenchmarkWSSLE/CLow/1024_parties   	       1	4790387329 ns/op	4771202157 ns/aggregate	  13039369 ns/elect	   6142140 ns/register
+BenchmarkWSSLE/CLow/1024_parties   	       1	4769824920 ns/op	4750555663 ns/aggregate	  13091217 ns/elect	   6174932 ns/register
+BenchmarkWSSLE/CLow/1024_parties   	       1	4770811504 ns/op	4751587355 ns/aggregate	  13062786 ns/elect	   6158412 ns/register
+BenchmarkWSSLE/CLow/1024_parties   	       1	4816113908 ns/op	4795640381 ns/aggregate	  14309834 ns/elect	   6159343 ns/register
+BenchmarkWSSLE/CLow/1024_parties   	       1	4948624112 ns/op	4928789583 ns/aggregate	  13099097 ns/elect	   6730952 ns/register
+BenchmarkWSSLE/CLow/1024_parties   	       1	4866548700 ns/op	4847130365 ns/aggregate	  13082698 ns/elect	   6332605 ns/register
+BenchmarkWSSLE/CLow/1024_parties   	       1	4992562249 ns/op	4973288032 ns/aggregate	  13121391 ns/elect	   6149202 ns/register
+BenchmarkWSSLE/CLow/2048_parties   	       1	9857088754 ns/op	9837020328 ns/aggregate	  13649107 ns/elect	   6415458 ns/register
+BenchmarkWSSLE/CLow/2048_parties   	       1	9525910444 ns/op	9506562118 ns/aggregate	  13075224 ns/elect	   6268953 ns/register
+BenchmarkWSSLE/CLow/2048_parties   	       1	9555281528 ns/op	9536094601 ns/aggregate	  13043190 ns/elect	   6140323 ns/register
+BenchmarkWSSLE/CLow/2048_parties   	       1	9528709278 ns/op	9505545823 ns/aggregate	  16981460 ns/elect	   6176622 ns/register
+BenchmarkWSSLE/CLow/2048_parties   	       1	9721587915 ns/op	9701809160 ns/aggregate	  13107996 ns/elect	   6665452 ns/register
+BenchmarkWSSLE/CLow/2048_parties   	       1	9780571899 ns/op	9760973507 ns/aggregate	  13114367 ns/elect	   6480081 ns/register
+BenchmarkWSSLE/CLow/2048_parties   	       1	9687483741 ns/op	9668103912 ns/aggregate	  13105167 ns/elect	   6268950 ns/register
+BenchmarkWSSLE/CLow/2048_parties   	       1	9781705460 ns/op	9762445407 ns/aggregate	  13093705 ns/elect	   6163139 ns/register
+BenchmarkWSSLE/CLow/2048_parties   	       1	9817225618 ns/op	9797814117 ns/aggregate	  13240068 ns/elect	   6167899 ns/register
+BenchmarkWSSLE/CLow/2048_parties   	       1	9525786652 ns/op	9506515994 ns/aggregate	  13098174 ns/elect	   6169035 ns/register
+PASS
+# part 2: -test.bench '^BenchmarkThresholdDecrypt$' -test.benchtime 1s -test.count 10
+goos: linux
+goarch: amd64
+pkg: github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw
+cpu: INTEL(R) XEON(R) GOLD 6542Y
+BenchmarkThresholdDecrypt/A/PartDec         	    1233	    924229 ns/op
+BenchmarkThresholdDecrypt/A/PartDec         	    1246	    918060 ns/op
+BenchmarkThresholdDecrypt/A/PartDec         	    1257	    921745 ns/op
+BenchmarkThresholdDecrypt/A/PartDec         	    1242	    918732 ns/op
+BenchmarkThresholdDecrypt/A/PartDec         	    1255	    924252 ns/op
+BenchmarkThresholdDecrypt/A/PartDec         	    1262	    918576 ns/op
+BenchmarkThresholdDecrypt/A/PartDec         	    1251	    924731 ns/op
+BenchmarkThresholdDecrypt/A/PartDec         	    1246	    919550 ns/op
+BenchmarkThresholdDecrypt/A/PartDec         	    1243	    917446 ns/op
+BenchmarkThresholdDecrypt/A/PartDec         	    1262	    918058 ns/op
+BenchmarkThresholdDecrypt/A/FinDec          	    1360	    859662 ns/op
+BenchmarkThresholdDecrypt/A/FinDec          	    1312	    859834 ns/op
+BenchmarkThresholdDecrypt/A/FinDec          	    1380	    858438 ns/op
+BenchmarkThresholdDecrypt/A/FinDec          	    1389	    857773 ns/op
+BenchmarkThresholdDecrypt/A/FinDec          	    1393	    861534 ns/op
+BenchmarkThresholdDecrypt/A/FinDec          	    1383	    859422 ns/op
+BenchmarkThresholdDecrypt/A/FinDec          	    1383	    864454 ns/op
+BenchmarkThresholdDecrypt/A/FinDec          	    1390	    858699 ns/op
+BenchmarkThresholdDecrypt/A/FinDec          	    1380	    857777 ns/op
+BenchmarkThresholdDecrypt/A/FinDec          	    1384	    878780 ns/op
+BenchmarkThresholdDecrypt/B/PartDec         	    1966	    589000 ns/op
+BenchmarkThresholdDecrypt/B/PartDec         	    1914	    588630 ns/op
+BenchmarkThresholdDecrypt/B/PartDec         	    1935	    583279 ns/op
+BenchmarkThresholdDecrypt/B/PartDec         	    1959	    586405 ns/op
+BenchmarkThresholdDecrypt/B/PartDec         	    1939	    583787 ns/op
+BenchmarkThresholdDecrypt/B/PartDec         	    1974	    586084 ns/op
+BenchmarkThresholdDecrypt/B/PartDec         	    1939	    584621 ns/op
+BenchmarkThresholdDecrypt/B/PartDec         	    2030	    586446 ns/op
+BenchmarkThresholdDecrypt/B/PartDec         	    1982	    585228 ns/op
+BenchmarkThresholdDecrypt/B/PartDec         	    2020	    583599 ns/op
+BenchmarkThresholdDecrypt/B/FinDec          	    2089	    546887 ns/op
+BenchmarkThresholdDecrypt/B/FinDec          	    2175	    546763 ns/op
+BenchmarkThresholdDecrypt/B/FinDec          	    2176	    546144 ns/op
+BenchmarkThresholdDecrypt/B/FinDec          	    2167	    547024 ns/op
+BenchmarkThresholdDecrypt/B/FinDec          	    2161	    546838 ns/op
+BenchmarkThresholdDecrypt/B/FinDec          	    2168	    552796 ns/op
+BenchmarkThresholdDecrypt/B/FinDec          	    2167	    547012 ns/op
+BenchmarkThresholdDecrypt/B/FinDec          	    2169	    546039 ns/op
+BenchmarkThresholdDecrypt/B/FinDec          	    2173	    546197 ns/op
+BenchmarkThresholdDecrypt/B/FinDec          	    2155	    547218 ns/op
+BenchmarkThresholdDecrypt/C/PartDec         	    3800	    296233 ns/op
+BenchmarkThresholdDecrypt/C/PartDec         	    3804	    296856 ns/op
+BenchmarkThresholdDecrypt/C/PartDec         	    3808	    295335 ns/op
+BenchmarkThresholdDecrypt/C/PartDec         	    3856	    295719 ns/op
+BenchmarkThresholdDecrypt/C/PartDec         	    3862	    295679 ns/op
+BenchmarkThresholdDecrypt/C/PartDec         	    3831	    296045 ns/op
+BenchmarkThresholdDecrypt/C/PartDec         	    3852	    297439 ns/op
+BenchmarkThresholdDecrypt/C/PartDec         	    3786	    295448 ns/op
+BenchmarkThresholdDecrypt/C/PartDec         	    3916	    296113 ns/op
+BenchmarkThresholdDecrypt/C/PartDec         	    3849	    295872 ns/op
+BenchmarkThresholdDecrypt/C/FinDec          	    4138	    279528 ns/op
+BenchmarkThresholdDecrypt/C/FinDec          	    4248	    280180 ns/op
+BenchmarkThresholdDecrypt/C/FinDec          	    4243	    279680 ns/op
+BenchmarkThresholdDecrypt/C/FinDec          	    4224	    279716 ns/op
+BenchmarkThresholdDecrypt/C/FinDec          	    4242	    280030 ns/op
+BenchmarkThresholdDecrypt/C/FinDec          	    4252	    280057 ns/op
+BenchmarkThresholdDecrypt/C/FinDec          	    4237	    280290 ns/op
+BenchmarkThresholdDecrypt/C/FinDec          	    4208	    280143 ns/op
+BenchmarkThresholdDecrypt/C/FinDec          	    4198	    280836 ns/op
+BenchmarkThresholdDecrypt/C/FinDec          	    4220	    280760 ns/op
+BenchmarkThresholdDecrypt/ALow/PartDec      	    1826	    612328 ns/op
+BenchmarkThresholdDecrypt/ALow/PartDec      	    1921	    611132 ns/op
+BenchmarkThresholdDecrypt/ALow/PartDec      	    1869	    611325 ns/op
+BenchmarkThresholdDecrypt/ALow/PartDec      	    1846	    611277 ns/op
+BenchmarkThresholdDecrypt/ALow/PartDec      	    1880	    616022 ns/op
+BenchmarkThresholdDecrypt/ALow/PartDec      	    1884	    609479 ns/op
+BenchmarkThresholdDecrypt/ALow/PartDec      	    1896	    621014 ns/op
+BenchmarkThresholdDecrypt/ALow/PartDec      	    1849	    611734 ns/op
+BenchmarkThresholdDecrypt/ALow/PartDec      	    1920	    611092 ns/op
+BenchmarkThresholdDecrypt/ALow/PartDec      	    1873	    611115 ns/op
+BenchmarkThresholdDecrypt/ALow/FinDec       	    2030	    572135 ns/op
+BenchmarkThresholdDecrypt/ALow/FinDec       	    2074	    571800 ns/op
+BenchmarkThresholdDecrypt/ALow/FinDec       	    2071	    572214 ns/op
+BenchmarkThresholdDecrypt/ALow/FinDec       	    2086	    571423 ns/op
+BenchmarkThresholdDecrypt/ALow/FinDec       	    2068	    571784 ns/op
+BenchmarkThresholdDecrypt/ALow/FinDec       	    2064	    571358 ns/op
+BenchmarkThresholdDecrypt/ALow/FinDec       	    2078	    572211 ns/op
+BenchmarkThresholdDecrypt/ALow/FinDec       	    2080	    571915 ns/op
+BenchmarkThresholdDecrypt/ALow/FinDec       	    2088	    571672 ns/op
+BenchmarkThresholdDecrypt/ALow/FinDec       	    2074	    575601 ns/op
+BenchmarkThresholdDecrypt/BLow/PartDec      	    3763	    293026 ns/op
+BenchmarkThresholdDecrypt/BLow/PartDec      	    3644	    297147 ns/op
+BenchmarkThresholdDecrypt/BLow/PartDec      	    3793	    292940 ns/op
+BenchmarkThresholdDecrypt/BLow/PartDec      	    3834	    293970 ns/op
+BenchmarkThresholdDecrypt/BLow/PartDec      	    3806	    294656 ns/op
+BenchmarkThresholdDecrypt/BLow/PartDec      	    3866	    293011 ns/op
+BenchmarkThresholdDecrypt/BLow/PartDec      	    3856	    292684 ns/op
+BenchmarkThresholdDecrypt/BLow/PartDec      	    3819	    293108 ns/op
+BenchmarkThresholdDecrypt/BLow/PartDec      	    3823	    294892 ns/op
+BenchmarkThresholdDecrypt/BLow/PartDec      	    3805	    294505 ns/op
+BenchmarkThresholdDecrypt/BLow/FinDec       	    4178	    278816 ns/op
+BenchmarkThresholdDecrypt/BLow/FinDec       	    4243	    279983 ns/op
+BenchmarkThresholdDecrypt/BLow/FinDec       	    4269	    279379 ns/op
+BenchmarkThresholdDecrypt/BLow/FinDec       	    4275	    278602 ns/op
+BenchmarkThresholdDecrypt/BLow/FinDec       	    4244	    278400 ns/op
+BenchmarkThresholdDecrypt/BLow/FinDec       	    4232	    278937 ns/op
+BenchmarkThresholdDecrypt/BLow/FinDec       	    4245	    278603 ns/op
+BenchmarkThresholdDecrypt/BLow/FinDec       	    4261	    278321 ns/op
+BenchmarkThresholdDecrypt/BLow/FinDec       	    4261	    278833 ns/op
+BenchmarkThresholdDecrypt/BLow/FinDec       	    4268	    278771 ns/op
+BenchmarkThresholdDecrypt/CLow/PartDec      	    7358	    150611 ns/op
+BenchmarkThresholdDecrypt/CLow/PartDec      	    7350	    150085 ns/op
+BenchmarkThresholdDecrypt/CLow/PartDec      	    7585	    149964 ns/op
+BenchmarkThresholdDecrypt/CLow/PartDec      	    7525	    150096 ns/op
+BenchmarkThresholdDecrypt/CLow/PartDec      	    7348	    149929 ns/op
+BenchmarkThresholdDecrypt/CLow/PartDec      	    7436	    150062 ns/op
+BenchmarkThresholdDecrypt/CLow/PartDec      	    7531	    149976 ns/op
+BenchmarkThresholdDecrypt/CLow/PartDec      	    7576	    150167 ns/op
+BenchmarkThresholdDecrypt/CLow/PartDec      	    7545	    150027 ns/op
+BenchmarkThresholdDecrypt/CLow/PartDec      	    7372	    150032 ns/op
+BenchmarkThresholdDecrypt/CLow/FinDec       	    8190	    142410 ns/op
+BenchmarkThresholdDecrypt/CLow/FinDec       	    8244	    142416 ns/op
+BenchmarkThresholdDecrypt/CLow/FinDec       	    8215	    142567 ns/op
+BenchmarkThresholdDecrypt/CLow/FinDec       	    8336	    142368 ns/op
+BenchmarkThresholdDecrypt/CLow/FinDec       	    8230	    142359 ns/op
+BenchmarkThresholdDecrypt/CLow/FinDec       	    8373	    142515 ns/op
+BenchmarkThresholdDecrypt/CLow/FinDec       	    8224	    142447 ns/op
+BenchmarkThresholdDecrypt/CLow/FinDec       	    8354	    142454 ns/op
+BenchmarkThresholdDecrypt/CLow/FinDec       	    8242	    142393 ns/op
+BenchmarkThresholdDecrypt/CLow/FinDec       	    8192	    142367 ns/op
+PASS
+# finished 2026-09-22T23:00:30+09:00, load average 2.37 2.02 1.97, exit codes 0 0
+
+# Summary: mean ± sample stddev over the 10 counts, in ms.
+# The warm-up worked: set A at n = 2 runs at the same speed as at larger n (cf. 15/16).
+# 15 ran the layouts now called ALow/BLow/CLow and agrees with them here to ~3%, except CLow's elect
+# (full trace in 15, one relative trace here: 62 -> 13 ms).
+# set       n          register             aggregate             elect
+# A         2      43.34 ± 1.45          57.75 ± 2.38     109.10 ± 3.94
+# A         4      42.63 ± 0.41         126.73 ± 2.13     107.65 ± 0.42
+# A         8      43.55 ± 1.10         269.15 ± 8.71     110.51 ± 4.28
+# A        16      43.77 ± 1.17        549.82 ± 11.31     110.27 ± 4.86
+# A        32      43.09 ± 0.78       1103.69 ± 13.73     110.22 ± 4.04
+# A        64      43.96 ± 1.39       2210.79 ± 16.53     110.45 ± 6.57
+# A       128      43.23 ± 1.09       4437.60 ± 28.60     109.59 ± 4.27
+# A       256      43.17 ± 1.03       8896.69 ± 34.02     109.57 ± 4.33
+# A       512      44.03 ± 1.53     18189.11 ± 229.58     112.68 ± 5.94
+# A      1024      45.78 ± 1.13     38384.39 ± 918.87     117.96 ± 6.74
+# A      2048      46.72 ± 0.60     79788.62 ± 138.66     121.35 ± 0.71
+# B         2      42.14 ± 1.01          50.27 ± 1.59      73.73 ± 1.59
+# B         4      42.15 ± 0.86         110.44 ± 1.51      73.09 ± 0.86
+# B         8      43.07 ± 1.12         233.58 ± 3.46      74.44 ± 3.72
+# B        16      42.77 ± 1.04         475.95 ± 2.89      74.41 ± 1.18
+# B        32      43.14 ± 0.95         963.53 ± 2.76      73.21 ± 0.97
+# B        64      42.90 ± 0.67        1925.87 ± 7.87      73.28 ± 0.68
+# B       128      44.01 ± 1.69      4031.31 ± 148.71      76.78 ± 5.17
+# B       256      43.68 ± 1.06      8086.83 ± 278.04      78.44 ± 5.02
+# B       512      42.72 ± 1.53     15946.61 ± 332.77      76.69 ± 4.74
+# B      1024      43.82 ± 1.53     33239.29 ± 600.64      78.98 ± 5.57
+# B      2048      45.03 ± 0.41     71699.97 ± 198.99      85.92 ± 1.15
+# C         2      14.65 ± 1.03          18.32 ± 0.46      26.29 ± 0.68
+# C         4      14.42 ± 0.32          39.95 ± 1.29      26.20 ± 0.81
+# C         8      15.18 ± 0.91          81.51 ± 0.78      26.61 ± 0.92
+# C        16      14.79 ± 0.79         168.03 ± 1.39      26.45 ± 0.67
+# C        32      15.00 ± 0.89        347.00 ± 11.46      26.84 ± 1.25
+# C        64      14.79 ± 0.43         690.74 ± 3.31      26.66 ± 0.84
+# C       128      14.67 ± 0.27        1382.81 ± 5.21      26.65 ± 0.72
+# C       256      15.25 ± 0.57       2799.25 ± 79.28      27.48 ± 1.88
+# C       512      15.33 ± 0.79      5721.23 ± 148.17      28.18 ± 1.74
+# C      1024      15.26 ± 0.59     11367.63 ± 315.53      27.51 ± 1.60
+# C      2048      15.49 ± 0.80     22678.65 ± 462.58      28.31 ± 1.72
+# ALow      2      22.51 ± 0.77          34.63 ± 1.79      71.15 ± 1.14
+# ALow      4      22.23 ± 0.41          73.90 ± 0.96      71.16 ± 0.96
+# ALow      8      22.11 ± 1.00         155.39 ± 0.75      71.57 ± 1.12
+# ALow     16      22.48 ± 1.13         318.34 ± 2.13      71.14 ± 0.86
+# ALow     32      22.52 ± 0.41         645.33 ± 2.65      71.02 ± 0.28
+# ALow     64      22.95 ± 0.89        1297.18 ± 4.83      71.88 ± 0.75
+# ALow    128      23.35 ± 0.92       2626.58 ± 50.45      75.38 ± 1.99
+# ALow    256      22.43 ± 0.75       5217.13 ± 93.82      72.49 ± 1.81
+# ALow    512      22.40 ± 0.82     10446.27 ± 142.49      72.97 ± 2.65
+# ALow   1024      22.30 ± 0.70     21047.11 ± 297.56      73.70 ± 3.19
+# ALow   2048      23.49 ± 0.89     43876.71 ± 487.63      76.09 ± 3.65
+# BLow      2      14.58 ± 0.60          18.73 ± 0.75      28.73 ± 0.82
+# BLow      4      14.54 ± 0.46          39.65 ± 0.90      28.58 ± 0.95
+# BLow      8      14.59 ± 0.45          81.82 ± 1.16      28.79 ± 0.85
+# BLow     16      14.69 ± 0.53         167.56 ± 1.00      28.83 ± 0.72
+# BLow     32      14.81 ± 0.79         342.56 ± 6.56      28.75 ± 0.39
+# BLow     64      15.12 ± 0.57         685.01 ± 3.78      28.68 ± 0.22
+# BLow    128      15.06 ± 0.61       1394.63 ± 33.95      29.38 ± 1.17
+# BLow    256      15.24 ± 0.49        2757.27 ± 5.59      29.00 ± 0.37
+# BLow    512      15.12 ± 0.55      5581.52 ± 170.92      30.10 ± 1.63
+# BLow   1024      14.94 ± 0.42     11169.13 ± 230.11      29.43 ± 1.14
+# BLow   2048      15.32 ± 0.53     22836.55 ± 430.52      30.95 ± 2.36
+# CLow      2       6.00 ± 0.19           7.94 ± 0.56      13.50 ± 0.55
+# CLow      4       6.03 ± 0.43          17.64 ± 0.88      13.01 ± 0.99
+# CLow      8       6.00 ± 0.30          35.42 ± 0.30      12.89 ± 0.80
+# CLow     16       5.97 ± 0.04          72.56 ± 0.87      12.89 ± 0.25
+# CLow     32       6.29 ± 0.81         147.06 ± 0.84      12.92 ± 0.24
+# CLow     64       6.03 ± 0.12         298.12 ± 2.91      12.93 ± 0.25
+# CLow    128       6.05 ± 0.12         600.82 ± 5.61      12.95 ± 0.23
+# CLow    256       6.36 ± 0.82       1205.64 ± 10.43      13.04 ± 0.20
+# CLow    512       6.25 ± 0.20       2425.87 ± 49.82      13.76 ± 0.90
+# CLow   1024       6.26 ± 0.18       4815.78 ± 78.10      13.25 ± 0.41
+# CLow   2048       6.29 ± 0.17      9658.29 ± 132.96      13.55 ± 1.22
+# A     PartDec 0.92 ± 0.00  FinDec 0.86 ± 0.01
+# B     PartDec 0.59 ± 0.00  FinDec 0.55 ± 0.00
+# C     PartDec 0.30 ± 0.00  FinDec 0.28 ± 0.00
+# ALow  PartDec 0.61 ± 0.00  FinDec 0.57 ± 0.00
+# BLow  PartDec 0.29 ± 0.00  FinDec 0.28 ± 0.00
+# CLow  PartDec 0.15 ± 0.00  FinDec 0.14 ± 0.00

@@ -1,0 +1,42 @@
+Flooding budget per parameter set, for committee decryption (m = 32, uniform
+two-sample smudging, 2^-64 statistical distance per share, 2^-64 failure).
+Commit a2861dd3, clean tree. Intel Xeon Gold 6542Y.
+Command: go test ./examples/wssle-rgsw/ -run TestFloodingBudget -count=1 -v   (raw output)
+
+sigma_0 is derived, not measured: sigma_rlwe, sigma_ext and sigma_ext_tilde are
+measured over 256 samples, each with a fresh key pair and fresh RGSW operand, then
+  sigma_ecd^2 <= (4W+1) sigma_rlwe^2 + n sigma_ext_tilde^2 + 2n sigma_ext^2
+  sigma_0^2    = sigma_ecd^2 + (N^2-1)/3 sigma_ks^2,   sigma_ks^2 := sigma_ext^2
+(full trace pre-multiplied by N^-1; the trace's key switching dominates).
+Checks: the stored bound B = 2^LogErrorBound covers beta*sigma_0 (beta over the C
+decrypted coefficients); 2m*F + B <= S/2 exactly; no fragment wraps Q.
+Supersedes the lambda figures of 09 (single flooder, relative trace, Gaussian).
+
+=== RUN   TestFloodingBudget
+=== RUN   TestFloodingBudget/A
+    budget_test.go:138:   sigma_rlwe = 2^2.21  sigma_ext = 2^2.21  sigma_ext_tilde = 2^3.13  (measured)
+    budget_test.go:140:   cross-check: closed-form sigma_ext_tilde = 2^3.95 (D = 0.01336)
+    budget_test.go:153:   sigma_ecd = 2^10.84  trace key switching = 2^15.42
+    budget_test.go:52: sigma_0 = 2^15.42  beta = 9.155 (2^-64 over C = 1)  beta*sigma_0 = 2^18.61  stored B = 2^19 (+0.39 bits)
+    budget_test.go:63: m = 32, s = 32, F = 2^51: 2m*F + B = 2^57.00 against S/2 = 2^70, headroom +13.00 bits
+    budget_test.go:75: ceiling ok: MaxFragment - (2^128 - 1) = 2^99.51
+=== RUN   TestFloodingBudget/B
+    budget_test.go:138:   sigma_rlwe = 2^2.21  sigma_ext = 2^2.21  sigma_ext_tilde = 2^4.56  (measured)
+    budget_test.go:140:   cross-check: closed-form sigma_ext_tilde = 2^5.89 (D = 0.855)
+    budget_test.go:153:   sigma_ecd = 2^10.71  trace key switching = 2^14.42
+    budget_test.go:52: sigma_0 = 2^14.43  beta = 9.230 (2^-64 over C = 2)  beta*sigma_0 = 2^17.63  stored B = 2^18 (+0.37 bits)
+    budget_test.go:63: m = 32, s = 33, F = 2^51: 2m*F + B = 2^57.00 against S/2 = 2^65, headroom +8.00 bits
+    budget_test.go:75: ceiling ok: MaxFragment - (2^64 - 1) = 2^50.25
+=== RUN   TestFloodingBudget/C
+    budget_test.go:138:   sigma_rlwe = 2^2.21  sigma_ext = 2^2.22  sigma_ext_tilde = 2^4.01  (measured)
+    budget_test.go:140:   cross-check: closed-form sigma_ext_tilde = 2^4.90 (D = 0.4275)
+    budget_test.go:153:   sigma_ecd = 2^9.80  trace key switching = 2^14.42
+    budget_test.go:52: sigma_0 = 2^14.42  beta = 9.304 (2^-64 over C = 4)  beta*sigma_0 = 2^17.64  stored B = 2^18 (+0.36 bits)
+    budget_test.go:63: m = 32, s = 33, F = 2^51: 2m*F + B = 2^57.00 against S/2 = 2^63, headroom +6.00 bits
+    budget_test.go:75: ceiling ok: MaxFragment - (2^32 - 1) = 2^32.00
+--- PASS: TestFloodingBudget (120.55s)
+    --- PASS: TestFloodingBudget/A (57.60s)
+    --- PASS: TestFloodingBudget/B (35.55s)
+    --- PASS: TestFloodingBudget/C (27.40s)
+PASS
+ok  	github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw	120.571s

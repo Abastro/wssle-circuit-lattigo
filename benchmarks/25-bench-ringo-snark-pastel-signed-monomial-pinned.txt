@@ -1,0 +1,353 @@
+# ringo-snark submission/pastel/cmd, same harness as 23, after ct_R's exponent r was widened from [0, W) to [0, 2CW) (signed monomial, MonomialChecker over all C*W slots); sets A, B, C x 10 runs each; pinned.
+# run(rank, gadLen, fragments, logDelta, logFlood) as in cmd/main.go now:
+#   30:		run[*zp416.Uint, *zp236.Uint](1<<14, 2, 1, 106, 80)
+#   32:		run[*zp210.Uint, *zp159.Uint](1<<13, 4, 2, 93, 78)
+#   34:		run[*zp209.Uint, *zp132.Uint](1<<13, 2, 4, 97, 78)
+#   40:func run[PQ bignum.Uint[PQ], Q bignum.Uint[Q]](rank, gadLen, fragments, logDelta, logFlood int) {
+# NB: logFlood differs from 23 (was 83/82/81; main.go changed between the runs)
+# Proof Size is JindoParams.Size() (analytic commitment + proof estimate), not a serialized proof
+# references/ringo-snark is untracked (gitignored, not its own repo); pastel source md5:
+#   043a3d2bb3322066eb502a88d4f0389f  submission/pastel/entitites.go
+#   246daa9a2f37de4cd380b3ed89459606  submission/pastel/keygen.go
+#   9a9151a5c249d5c167752f75f8939573  submission/pastel/register_test.go
+#   aaf6696efb0d4ca7e1109e48322da179  submission/pastel/cmd/main.go
+# outer repo commit f6d22fab
+# go version go1.26.2 linux/amd64
+# cpu: INTEL(R) XEON(R) GOLD 6542Y
+# binary built with go build, run as: GOMAXPROCS=1 taskset -c 10 pastel -params P ; each run is a fresh process
+# core 10, hyperthread siblings 10,58, THP always [madvise] never
+# governor powersave, no_turbo 0
+# per run: core 10 scaling_cur_freq sampled every 0.1 s from a process pinned to core 41 (min / median / max MHz)
+# load average at start: 1.70 3.63 3.25; started 2026-09-25T17:39:58+09:00
+# one untimed warm-up run of set A before the first measurement
+## set A run 1  (2026-09-25T17:40:14+09:00, load 1.77)
+Reg Prove: 9.145185603s
+Reg Verify: 304.222566ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.642074435s
+DDec Verify: 82.443362ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.79 s, user 10.48 s, sys 1.30 s, maxrss 3140304 KiB, exit 0
+# core10 MHz: n=114 min 800 median 4096 max 4100
+## set A run 2  (2026-09-25T17:40:26+09:00, load 1.88)
+Reg Prove: 9.19697772s
+Reg Verify: 302.785554ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.644750624s
+DDec Verify: 82.333019ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.78 s, user 10.54 s, sys 1.24 s, maxrss 3140532 KiB, exit 0
+# core10 MHz: n=114 min 1928 median 4097 max 4100
+## set A run 3  (2026-09-25T17:40:38+09:00, load 1.90)
+Reg Prove: 9.108746673s
+Reg Verify: 303.059878ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.656242612s
+DDec Verify: 83.716203ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.77 s, user 10.39 s, sys 1.37 s, maxrss 3140580 KiB, exit 0
+# core10 MHz: n=114 min 1139 median 4096 max 4100
+## set A run 4  (2026-09-25T17:40:49+09:00, load 1.92)
+Reg Prove: 9.147802982s
+Reg Verify: 304.189368ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.640304998s
+DDec Verify: 82.387935ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.79 s, user 10.47 s, sys 1.32 s, maxrss 3136312 KiB, exit 0
+# core10 MHz: n=114 min 1190 median 4096 max 4100
+## set A run 5  (2026-09-25T17:41:01+09:00, load 2.02)
+Reg Prove: 9.112855375s
+Reg Verify: 302.88349ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.641794838s
+DDec Verify: 82.667521ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.77 s, user 10.46 s, sys 1.29 s, maxrss 3140488 KiB, exit 0
+# core10 MHz: n=114 min 1126 median 4096 max 4100
+## set A run 6  (2026-09-25T17:41:13+09:00, load 2.38)
+Reg Prove: 9.164541908s
+Reg Verify: 302.859874ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.641489353s
+DDec Verify: 82.80205ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.81 s, user 10.54 s, sys 1.27 s, maxrss 3138676 KiB, exit 0
+# core10 MHz: n=114 min 1125 median 4096 max 4100
+## set A run 7  (2026-09-25T17:41:25+09:00, load 2.56)
+Reg Prove: 9.125223217s
+Reg Verify: 304.042276ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.718981416s
+DDec Verify: 83.165571ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.85 s, user 10.52 s, sys 1.33 s, maxrss 3140412 KiB, exit 0
+# core10 MHz: n=114 min 1160 median 4096 max 4100
+## set A run 8  (2026-09-25T17:41:37+09:00, load 2.78)
+Reg Prove: 9.099504184s
+Reg Verify: 302.652446ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.641864976s
+DDec Verify: 82.942866ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.74 s, user 10.42 s, sys 1.31 s, maxrss 3139896 KiB, exit 0
+# core10 MHz: n=113 min 1160 median 4097 max 4100
+## set A run 9  (2026-09-25T17:41:48+09:00, load 2.61)
+Reg Prove: 9.137337447s
+Reg Verify: 302.848697ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.640883047s
+DDec Verify: 82.878112ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.78 s, user 10.48 s, sys 1.30 s, maxrss 3131516 KiB, exit 0
+# core10 MHz: n=114 min 1145 median 4096 max 4100
+## set A run 10  (2026-09-25T17:42:00+09:00, load 2.59)
+Reg Prove: 9.129909892s
+Reg Verify: 307.804136ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.722080823s
+DDec Verify: 83.487439ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.88 s, user 10.54 s, sys 1.33 s, maxrss 3137544 KiB, exit 0
+# core10 MHz: n=115 min 1128 median 4094 max 4100
+## set B run 1  (2026-09-25T17:42:12+09:00, load 3.30)
+Reg Prove: 4.427773199s
+Reg Verify: 156.668149ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 627.198212ms
+DDec Verify: 38.83489ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.61 s, user 4.99 s, sys 0.62 s, maxrss 1516744 KiB, exit 0
+# core10 MHz: n=54 min 1115 median 4085 max 4100
+## set B run 2  (2026-09-25T17:42:18+09:00, load 3.99)
+Reg Prove: 4.377104812s
+Reg Verify: 156.301376ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 667.863648ms
+DDec Verify: 35.380149ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.52 s, user 4.91 s, sys 0.60 s, maxrss 1375284 KiB, exit 0
+# core10 MHz: n=53 min 2158 median 4086 max 4100
+## set B run 3  (2026-09-25T17:42:23+09:00, load 5.31)
+Reg Prove: 4.507338961s
+Reg Verify: 157.644658ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 580.501905ms
+DDec Verify: 38.671144ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.64 s, user 5.04 s, sys 0.60 s, maxrss 1515936 KiB, exit 0
+# core10 MHz: n=54 min 1162 median 4087 max 4100
+## set B run 4  (2026-09-25T17:42:29+09:00, load 5.84)
+Reg Prove: 4.664013076s
+Reg Verify: 158.317818ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 582.927721ms
+DDec Verify: 38.565724ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.80 s, user 5.15 s, sys 0.64 s, maxrss 1516600 KiB, exit 0
+# core10 MHz: n=56 min 1139 median 4084 max 4098
+## set B run 5  (2026-09-25T17:42:35+09:00, load 6.50)
+Reg Prove: 4.463523088s
+Reg Verify: 157.535843ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 579.04363ms
+DDec Verify: 38.706238ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.60 s, user 4.92 s, sys 0.67 s, maxrss 1514760 KiB, exit 0
+# core10 MHz: n=54 min 1145 median 4085 max 4100
+## set B run 6  (2026-09-25T17:42:40+09:00, load 6.94)
+Reg Prove: 4.370913101s
+Reg Verify: 155.908063ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 579.694759ms
+DDec Verify: 38.87657ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.50 s, user 4.87 s, sys 0.62 s, maxrss 1516068 KiB, exit 0
+# core10 MHz: n=53 min 1155 median 4085 max 4100
+## set B run 7  (2026-09-25T17:42:46+09:00, load 7.42)
+Reg Prove: 4.398683864s
+Reg Verify: 158.924042ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 599.520859ms
+DDec Verify: 38.723915ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.55 s, user 4.96 s, sys 0.58 s, maxrss 1514068 KiB, exit 0
+# core10 MHz: n=54 min 1198 median 4084 max 4100
+## set B run 8  (2026-09-25T17:42:51+09:00, load 7.79)
+Reg Prove: 4.438166977s
+Reg Verify: 159.15551ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 580.367642ms
+DDec Verify: 38.753469ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.54 s, user 4.88 s, sys 0.66 s, maxrss 1511952 KiB, exit 0
+# core10 MHz: n=54 min 1488 median 4086 max 4100
+## set B run 9  (2026-09-25T17:42:57+09:00, load 8.29)
+Reg Prove: 4.407358836s
+Reg Verify: 155.85767ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 626.442823ms
+DDec Verify: 38.59351ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.57 s, user 4.97 s, sys 0.60 s, maxrss 1515680 KiB, exit 0
+# core10 MHz: n=54 min 1159 median 4085 max 4100
+## set B run 10  (2026-09-25T17:43:03+09:00, load 8.82)
+Reg Prove: 4.366827042s
+Reg Verify: 158.03008ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 577.380173ms
+DDec Verify: 38.792525ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.48 s, user 4.87 s, sys 0.60 s, maxrss 1515816 KiB, exit 0
+# core10 MHz: n=53 min 1256 median 4084 max 4100
+## set C run 1  (2026-09-25T17:43:08+09:00, load 9.31)
+Reg Prove: 2.521424944s
+Reg Verify: 106.345719ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 594.614935ms
+DDec Verify: 39.28025ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.55 s, user 3.12 s, sys 0.42 s, maxrss 968840 KiB, exit 0
+# core10 MHz: n=35 min 1122 median 4085 max 4100
+## set C run 2  (2026-09-25T17:43:12+09:00, load 9.31)
+Reg Prove: 2.542643174s
+Reg Verify: 106.873049ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 621.969562ms
+DDec Verify: 39.325864ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.59 s, user 3.21 s, sys 0.38 s, maxrss 971568 KiB, exit 0
+# core10 MHz: n=35 min 1159 median 4085 max 4100
+## set C run 3  (2026-09-25T17:43:15+09:00, load 9.53)
+Reg Prove: 2.500363315s
+Reg Verify: 109.633271ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 618.09437ms
+DDec Verify: 42.166513ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.55 s, user 3.13 s, sys 0.42 s, maxrss 906896 KiB, exit 0
+# core10 MHz: n=35 min 1148 median 4083 max 4099
+## set C run 4  (2026-09-25T17:43:19+09:00, load 9.73)
+Reg Prove: 2.51901878s
+Reg Verify: 106.097956ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 623.423242ms
+DDec Verify: 39.068585ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.57 s, user 3.15 s, sys 0.41 s, maxrss 940604 KiB, exit 0
+# core10 MHz: n=35 min 1161 median 4085 max 4100
+## set C run 5  (2026-09-25T17:43:22+09:00, load 9.73)
+Reg Prove: 2.557562396s
+Reg Verify: 106.033511ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 590.787089ms
+DDec Verify: 47.008988ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.57 s, user 3.20 s, sys 0.37 s, maxrss 963056 KiB, exit 0
+# core10 MHz: n=35 min 1269 median 4085 max 4100
+## set C run 6  (2026-09-25T17:43:26+09:00, load 9.91)
+Reg Prove: 2.482346109s
+Reg Verify: 105.848324ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 619.303997ms
+DDec Verify: 40.649019ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.53 s, user 3.13 s, sys 0.39 s, maxrss 915148 KiB, exit 0
+# core10 MHz: n=34 min 1120 median 4086 max 4100
+## set C run 7  (2026-09-25T17:43:30+09:00, load 10.08)
+Reg Prove: 2.492910375s
+Reg Verify: 105.853599ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 615.513364ms
+DDec Verify: 40.643616ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.54 s, user 3.17 s, sys 0.36 s, maxrss 910836 KiB, exit 0
+# core10 MHz: n=34 min 1136 median 4086 max 4100
+## set C run 8  (2026-09-25T17:43:33+09:00, load 10.31)
+Reg Prove: 2.476578651s
+Reg Verify: 105.934264ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 619.055263ms
+DDec Verify: 37.197325ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.52 s, user 3.12 s, sys 0.39 s, maxrss 956208 KiB, exit 0
+# core10 MHz: n=34 min 1164 median 4084 max 4100
+## set C run 9  (2026-09-25T17:43:37+09:00, load 10.31)
+Reg Prove: 2.548563944s
+Reg Verify: 106.822909ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 594.040942ms
+DDec Verify: 39.308324ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.57 s, user 3.12 s, sys 0.44 s, maxrss 970952 KiB, exit 0
+# core10 MHz: n=35 min 1180 median 4085 max 4099
+## set C run 10  (2026-09-25T17:43:40+09:00, load 10.61)
+Reg Prove: 2.536460525s
+Reg Verify: 105.956589ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 590.626411ms
+DDec Verify: 39.271228ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.55 s, user 3.14 s, sys 0.41 s, maxrss 969004 KiB, exit 0
+# core10 MHz: n=35 min 1181 median 4086 max 4100
+# finished 2026-09-25T17:43:44+09:00

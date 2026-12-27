@@ -1,0 +1,9 @@
+parties,runs,rgsws,example,rlwe_mul_rgsw_ms,rlwe_mul_rgsw_sd,expand_coefficients_ms,expand_coefficients_sd,compute_local_encode_commit_ms,compute_local_encode_commit_sd,compute_final_encode_commit_ms,compute_final_encode_commit_sd,distributed_decrypt_ms,distributed_decrypt_sd,decrypt_commit_ms,decrypt_commit_sd,all_compute_ms,all_compute_sd,wall_s,wall_sd
+16,10,16,ssle_compute_time,22.070,0.089,7.622,0.047,2.986,0.078,0.389,0.021,1.817,0.027,0.020,0.002,34.904,0.192,0.18,0.00
+32,10,32,ssle_compute_time,33.378,0.249,13.806,0.093,5.636,0.018,0.758,0.018,2.316,0.020,0.025,0.001,55.920,0.264,0.30,0.00
+64,10,64,ssle_compute_time,64.216,0.273,32.024,0.120,11.139,0.050,1.589,0.054,3.749,0.008,0.027,0.001,112.745,0.318,0.51,0.00
+128,10,128,ssle_compute_time,145.020,0.263,64.289,0.463,22.278,0.126,3.329,0.092,7.002,0.082,0.028,0.001,241.947,0.759,1.01,0.00
+256,10,128,ssle_ge_256_compute_time_improve,184.411,0.322,169.802,2.799,59.765,0.215,10.215,0.159,13.929,0.229,0.029,0.001,438.151,2.880,1.59,0.01
+512,10,128,ssle_ge_256_compute_time_improve,184.354,0.609,437.779,1.959,119.701,0.193,20.032,0.059,27.274,0.213,0.033,0.001,789.173,2.531,2.43,0.01
+1024,10,128,ssle_ge_256_compute_time_improve,211.114,0.282,876.834,1.398,240.894,0.345,38.517,0.263,54.511,0.149,0.035,0.001,1421.904,1.201,4.13,0.01
+2048,10,128,ssle_ge_256_compute_time_improve,236.434,2.509,1756.407,6.742,480.848,0.609,71.265,0.292,106.854,0.372,0.041,0.001,2651.850,7.404,7.18,0.01

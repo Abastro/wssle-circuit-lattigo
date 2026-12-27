@@ -1,0 +1,19 @@
+N=2^12, secret-key encryption. Model: noise[0] = sqrt(2n) * W * sigma_ext
+-- vary n, W fixed at 2048 (tests sqrt(2n)) --
+  n=128   W=2048  noise[0]=2^22.96   implied sigma_ext=2^7.96
+  n=512   W=2048  noise[0]=2^24.33   implied sigma_ext=2^8.33
+  n=2048  W=2048  noise[0]=2^23.63   implied sigma_ext=2^6.63
+-- vary W, n fixed at 128 (tests W) --
+  n=128 W=128   noise[0]=2^18.64   implied sigma_ext=2^7.64
+  n=128 W=512   noise[0]=2^21.11   implied sigma_ext=2^8.11
+  n=128 W=2048  noise[0]=2^22.99   implied sigma_ext=2^7.99
+ok  	github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw	124.539s
+
+[exited with code 0]
+
+## Correction
+
+These runs were labelled PKE; they are not. rgsw.NewEncryptor was given sk, so
+sigma_rgsw^2 = sigma_err^2 rather than sigma_err^2*(2h+1) -- the sigma figures
+here are 4.5 bits below what the protocol, where parties encrypt under pk,
+actually carries. Superseded by 07 and by TestNoiseModel.

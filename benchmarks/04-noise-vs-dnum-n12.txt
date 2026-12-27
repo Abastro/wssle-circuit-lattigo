@@ -1,0 +1,12 @@
+=== RUN   TestDigitTradeoff
+=== RUN   TestDigitTradeoff/d=1_baseline_(Q=50,P=54)
+    zz_digits_test.go:82: logQ=50.0  sigma_circuit=2^18.1  required-for-lambda40=78.7  SLACK=-28.7 bits
+=== RUN   TestDigitTradeoff/d=2_(Q=2x35=70,P=35)
+    zz_digits_test.go:82: logQ=70.0  sigma_circuit=2^23.0  required-for-lambda40=83.6  SLACK=-13.6 bits
+=== RUN   TestDigitTradeoff/d=3_(Q=3x26=78,P=26)
+    zz_digits_test.go:82: logQ=78.0  sigma_circuit=2^23.8  required-for-lambda40=84.4  SLACK=-6.4 bits
+=== RUN   TestDigitTradeoff/d=4_(Q=4x21=84,P=21)
+    zz_digits_test.go:82: logQ=84.1  sigma_circuit=2^23.2  required-for-lambda40=83.8  SLACK=+0.3 bits
+ok  	github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw	146.619s
+
+[exited with code 0]

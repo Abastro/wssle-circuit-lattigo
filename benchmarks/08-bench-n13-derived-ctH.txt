@@ -1,0 +1,14 @@
+N=2^13, LogQ=[52,51], LogP=[53,52], dnum=1, 32-bit commitments, derived ct_H
+go test -run XXX -bench BenchmarkWSSLE -benchtime=3x -count=2, GOMAXPROCS(1)
+Finalize = aggregate + elect. Machine was not quiet: 1024/2048 vary ~18% run to run.
+
+BenchmarkWSSLE/16_parties-96         	       3	 117658675 ns/op	 103863193 ns/aggregate	     94955 ns/decrypt	   6817962 ns/elect	   6881294 ns/register
+BenchmarkWSSLE/16_parties-96         	       3	 117947616 ns/op	 103989411 ns/aggregate	    108036 ns/decrypt	   6882108 ns/elect	   6966764 ns/register
+BenchmarkWSSLE/64_parties-96         	       3	 472209930 ns/op	 455124397 ns/aggregate	    119072 ns/decrypt	  10365055 ns/elect	   6599659 ns/register
+BenchmarkWSSLE/64_parties-96         	       3	 458915060 ns/op	 442407866 ns/aggregate	     89924 ns/decrypt	  10064063 ns/elect	   6351748 ns/register
+BenchmarkWSSLE/256_parties-96        	       3	1713312000 ns/op	1691742940 ns/aggregate	    127626 ns/decrypt	  14166583 ns/elect	   7272319 ns/register
+BenchmarkWSSLE/256_parties-96        	       3	1715359899 ns/op	1694915499 ns/aggregate	    126713 ns/decrypt	  13720251 ns/elect	   6594797 ns/register
+BenchmarkWSSLE/1024_parties-96       	       3	5621851839 ns/op	5601894025 ns/aggregate	     91026 ns/decrypt	  14225114 ns/elect	   5638621 ns/register
+BenchmarkWSSLE/1024_parties-96       	       3	4895003663 ns/op	4878329879 ns/aggregate	     87190 ns/decrypt	  12239181 ns/elect	   4345055 ns/register
+BenchmarkWSSLE/2048_parties-96       	       3	12337504612 ns/op	12315462758 ns/aggregate	    111314 ns/decrypt	  15836347 ns/elect	   6092113 ns/register
+BenchmarkWSSLE/2048_parties-96       	       3	10373843298 ns/op	10354699456 ns/aggregate	     98648 ns/decrypt	  13560100 ns/elect	   5482826 ns/register

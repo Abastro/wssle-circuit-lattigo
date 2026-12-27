@@ -1,0 +1,12 @@
+cpu: INTEL(R) XEON(R) GOLD 6542Y
+BenchmarkWSSLE/16_parties-96         	       3	 121280170 ns/op	  91530819 ns/aggregate	    128426 ns/decrypt	   7825534 ns/elect	  21792987 ns/register
+BenchmarkWSSLE/16_parties-96         	       3	 111393666 ns/op	  84700969 ns/aggregate	    140577 ns/decrypt	   7725866 ns/elect	  18823574 ns/register
+BenchmarkWSSLE/64_parties-96         	       3	 321247980 ns/op	 297618560 ns/aggregate	    146336 ns/decrypt	  11013151 ns/elect	  12465734 ns/register
+BenchmarkWSSLE/64_parties-96         	       3	 309122883 ns/op	 285741979 ns/aggregate	    138052 ns/decrypt	  10720456 ns/elect	  12520049 ns/register
+BenchmarkWSSLE/256_parties-96        	       3	1159462554 ns/op	1133026652 ns/aggregate	    134776 ns/decrypt	  13996742 ns/elect	  12301774 ns/register
+BenchmarkWSSLE/256_parties-96        	       3	1185450878 ns/op	1158851662 ns/aggregate	    139064 ns/decrypt	  14132260 ns/elect	  12325487 ns/register
+BenchmarkWSSLE/1024_parties-96       	       3	3603434257 ns/op	3580547939 ns/aggregate	    102987 ns/decrypt	  12551098 ns/elect	  10230010 ns/register
+BenchmarkWSSLE/1024_parties-96       	       3	3723809071 ns/op	3701193967 ns/aggregate	    105948 ns/decrypt	  12236289 ns/elect	  10271355 ns/register
+BenchmarkWSSLE/2048_parties-96       	       3	7381097944 ns/op	7357194652 ns/aggregate	    109986 ns/decrypt	  13518505 ns/elect	  10272957 ns/register
+BenchmarkWSSLE/2048_parties-96       	       3	7530731745 ns/op	7507534069 ns/aggregate	     93731 ns/decrypt	  13707754 ns/elect	   9393910 ns/register
+ok  	github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw	293.782s

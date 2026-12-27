@@ -1,0 +1,21 @@
+Partial benchmark run, stopped early by hand at 22:22 -- NOT final figures.
+Parameter sets A/B/C of benchmarks/09-three-parameter-sets.txt, n in {16,64,256,1024,2048},
+each party holding weight W/n. -benchtime=5x, GOMAXPROCS(1), the three sets run as
+separate processes in parallel on an Intel Xeon Gold 6542Y.
+Registration encrypts under pk. Commitments are 32-bit test values in every set.
+
+Missing: A and B at n=2048 (killed mid-run). C is complete.
+
+BenchmarkWSSLE/A/16_parties-96         	       5	 681607003 ns/op	 530414506 ns/aggregate	    715274 ns/decrypt	 114307515 ns/elect	  36163041 ns/register
+BenchmarkWSSLE/A/64_parties-96         	       5	2012066907 ns/op	1871081871 ns/aggregate	    524914 ns/decrypt	  96724681 ns/elect	  43732778 ns/register
+BenchmarkWSSLE/A/256_parties-96        	       5	6286918419 ns/op	6182337302 ns/aggregate	    390618 ns/decrypt	  77783605 ns/elect	  26404217 ns/register
+BenchmarkWSSLE/A/1024_parties-96       	       5	21784862694 ns/op	21685213947 ns/aggregate	    379031 ns/decrypt	  75145880 ns/elect	  24122088 ns/register
+BenchmarkWSSLE/B/16_parties-96         	       5	 353847677 ns/op	 270453543 ns/aggregate	    321944 ns/decrypt	  54028613 ns/elect	  29041810 ns/register
+BenchmarkWSSLE/B/64_parties-96         	       5	1089034128 ns/op	1021992584 ns/aggregate	    301761 ns/decrypt	  43788377 ns/elect	  22948642 ns/register
+BenchmarkWSSLE/B/256_parties-96        	       5	3042015265 ns/op	2990145764 ns/aggregate	    259106 ns/decrypt	  32388782 ns/elect	  19219614 ns/register
+BenchmarkWSSLE/B/1024_parties-96       	       5	11306687422 ns/op	11259685648 ns/aggregate	    195155 ns/decrypt	  29802001 ns/elect	  17003554 ns/register
+BenchmarkWSSLE/C/16_parties-96         	       5	 153903575 ns/op	 120909728 ns/aggregate	    142666 ns/decrypt	  19813757 ns/elect	  13035643 ns/register
+BenchmarkWSSLE/C/64_parties-96         	       5	 470103551 ns/op	 440413746 ns/aggregate	    176287 ns/decrypt	  19762836 ns/elect	   9748654 ns/register
+BenchmarkWSSLE/C/256_parties-96        	       5	1670286834 ns/op	1642871472 ns/aggregate	    145439 ns/decrypt	  18187399 ns/elect	   9077959 ns/register
+BenchmarkWSSLE/C/1024_parties-96       	       5	6208453810 ns/op	6184664857 ns/aggregate	    111904 ns/decrypt	  15470179 ns/elect	   8205706 ns/register
+BenchmarkWSSLE/C/2048_parties-96       	       5	9686658510 ns/op	9666540972 ns/aggregate	    101915 ns/decrypt	  13394496 ns/elect	   6619360 ns/register

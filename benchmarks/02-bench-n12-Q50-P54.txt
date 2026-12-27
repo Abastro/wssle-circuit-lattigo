@@ -1,0 +1,16 @@
+BenchmarkWSSLE/16_parties-96         	       5	  41759619 ns/op	  30426779 ns/aggregate	     51620 ns/decrypt	   4162153 ns/elect	   7117735 ns/register
+BenchmarkWSSLE/16_parties-96         	       5	  29601725 ns/op	  22076164 ns/aggregate	     40359 ns/decrypt	   2501720 ns/elect	   4982516 ns/register
+BenchmarkWSSLE/16_parties-96         	       5	  28845223 ns/op	  21629833 ns/aggregate	     36575 ns/decrypt	   2366812 ns/elect	   4811015 ns/register
+BenchmarkWSSLE/64_parties-96         	       5	  73239268 ns/op	  66249509 ns/aggregate	     30909 ns/decrypt	   2851534 ns/elect	   4105999 ns/register
+BenchmarkWSSLE/64_parties-96         	       5	  74368471 ns/op	  67612892 ns/aggregate	     41435 ns/decrypt	   2891145 ns/elect	   3821740 ns/register
+BenchmarkWSSLE/64_parties-96         	       5	  71494984 ns/op	  65071542 ns/aggregate	     39078 ns/decrypt	   2868554 ns/elect	   3514327 ns/register
+BenchmarkWSSLE/256_parties-96        	       5	 279148989 ns/op	 271633284 ns/aggregate	     37567 ns/decrypt	   3897167 ns/elect	   3578907 ns/register
+BenchmarkWSSLE/256_parties-96        	       5	 271250890 ns/op	 263811097 ns/aggregate	     40837 ns/decrypt	   3807418 ns/elect	   3590191 ns/register
+BenchmarkWSSLE/256_parties-96        	       5	 277944592 ns/op	 270679930 ns/aggregate	     34263 ns/decrypt	   3889826 ns/elect	   3338726 ns/register
+BenchmarkWSSLE/1024_parties-96       	       5	1084318612 ns/op	1076026642 ns/aggregate	     38794 ns/decrypt	   4772307 ns/elect	   3479663 ns/register
+BenchmarkWSSLE/1024_parties-96       	       5	1082705168 ns/op	1074510395 ns/aggregate	     35306 ns/decrypt	   4735951 ns/elect	   3422170 ns/register
+BenchmarkWSSLE/1024_parties-96       	       5	1077259951 ns/op	1068984540 ns/aggregate	     39906 ns/decrypt	   4813447 ns/elect	   3420130 ns/register
+BenchmarkWSSLE/2048_parties-96       	       5	2142055409 ns/op	2132721710 ns/aggregate	     57711 ns/decrypt	   5255863 ns/elect	   4018577 ns/register
+BenchmarkWSSLE/2048_parties-96       	       5	1971975969 ns/op	1963811560 ns/aggregate	     40176 ns/decrypt	   4749146 ns/elect	   3373425 ns/register
+BenchmarkWSSLE/2048_parties-96       	       5	1998479891 ns/op	1990772279 ns/aggregate	     30047 ns/decrypt	   4579323 ns/elect	   3097103 ns/register
+ok  	github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw	149.010s

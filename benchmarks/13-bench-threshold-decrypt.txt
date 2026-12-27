@@ -1,0 +1,36 @@
+Committee decryption timings, independent of n and of the circuit.
+Commit a2861dd3, clean tree. Intel Xeon Gold 6542Y, idle machine.
+Command: go test ./examples/wssle-rgsw/ -run XXX -bench BenchmarkThresholdDecrypt -benchtime 2s -count 3
+GOMAXPROCS(1).
+
+PartDec: one member's share of the C output coefficients (c1*sk_j, INTT, CRT lift,
+two uniform floods per coefficient). Every member runs it in parallel on its own
+machine, so one PartDec is the latency.
+FinDec: INTT of c0, sum of the 32 shares, rounding and joining the fragments into h*.
+Both are dominated by the inverse NTT, hence scale with N * (number of Q primes).
+Not included: the round of communication from the members.
+
+goos: linux
+goarch: amd64
+pkg: github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw
+cpu: INTEL(R) XEON(R) GOLD 6542Y
+BenchmarkThresholdDecrypt/A/PartDec-96         	    1267	   2122366 ns/op
+BenchmarkThresholdDecrypt/A/PartDec-96         	    1036	   2123411 ns/op
+BenchmarkThresholdDecrypt/A/PartDec-96         	    1348	   1905910 ns/op
+BenchmarkThresholdDecrypt/A/FinDec-96          	     988	   2581850 ns/op
+BenchmarkThresholdDecrypt/A/FinDec-96          	     866	   2578638 ns/op
+BenchmarkThresholdDecrypt/A/FinDec-96          	     874	   2424849 ns/op
+BenchmarkThresholdDecrypt/B/PartDec-96         	    2048	   1275468 ns/op
+BenchmarkThresholdDecrypt/B/PartDec-96         	    2214	   1259945 ns/op
+BenchmarkThresholdDecrypt/B/PartDec-96         	    2106	   1224235 ns/op
+BenchmarkThresholdDecrypt/B/FinDec-96          	    1597	   1415996 ns/op
+BenchmarkThresholdDecrypt/B/FinDec-96          	    1683	   1404780 ns/op
+BenchmarkThresholdDecrypt/B/FinDec-96          	    1675	   1413272 ns/op
+BenchmarkThresholdDecrypt/C/PartDec-96         	    4864	    723755 ns/op
+BenchmarkThresholdDecrypt/C/PartDec-96         	    2880	    713352 ns/op
+BenchmarkThresholdDecrypt/C/PartDec-96         	    3162	    731918 ns/op
+BenchmarkThresholdDecrypt/C/FinDec-96          	    3199	    722070 ns/op
+BenchmarkThresholdDecrypt/C/FinDec-96          	    3124	    732966 ns/op
+BenchmarkThresholdDecrypt/C/FinDec-96          	    3318	    736168 ns/op
+PASS
+ok  	github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw	48.534s

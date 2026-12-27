@@ -1,0 +1,17 @@
+N=2^13, n=W=1024, secret-key encryption, 32-bit commitments, lambda=40
+required logQ = 1 + 32 + 3.6 + 40 + log(sigma) = 76.6 + log(sigma)
+A dnum=1  Q=2x52 P=2x52  dnum=1 logQ=104 logP=104 tot=208  sigma=2^21.85  req=98.5   SLACK=  +5.5  agg(64)= 199.7 ms
+B dnum=1  Q=3x36 P=3x36  dnum=1 logQ=108 logP=108 tot=216  sigma=2^21.98  req=98.6   SLACK=  +9.4  agg(64)= 312.7 ms
+C dnum=2  Q=2x55 P=55    dnum=2 logQ=110 logP=55  tot=165  sigma=2^23.49  req=100.1  SLACK=  +9.9  agg(64)= 239.7 ms
+D dnum=3  Q=3x45 P=45    dnum=3 logQ=135 logP=45  tot=180  sigma=2^23.95  req=100.6  SLACK= +34.4  agg(64)= 378.0 ms
+ok  	github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw	123.525s
+(clean if empty)
+
+[exited with code 0]
+
+## Correction
+
+These runs were labelled PKE; they are not. rgsw.NewEncryptor was given sk, so
+sigma_rgsw^2 = sigma_err^2 rather than sigma_err^2*(2h+1) -- the sigma figures
+here are 4.5 bits below what the protocol, where parties encrypt under pk,
+actually carries. Superseded by 07 and by TestNoiseModel.

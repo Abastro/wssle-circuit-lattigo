@@ -1,0 +1,62 @@
+Three optimal parameter sets, N=2^13 and N=2^14.
+
+Security ceiling from the full lattice estimator (LWE.estimate, sparse ternary
+h=256, sigma=3.2, bdd_mitm_hybrid binding in every case):
+
+  N=2^13  log(QP)=208 -> 129.1 bits    209 -> 128.5    210 -> 127.9
+  N=2^14  log(QP)=400 -> 132.7 bits    416 -> 128.0    432 -> 123.7
+
+Noise: primitives measured (sigma_rlwe, sigma_ext, sigma_ext_tilde -- one
+ciphertext gives N coefficient samples), sigma_0 derived through the chain of
+references/error-analysis:
+
+  sigma_ecd^2 <= (4W+1) sigma_rlwe^2 + n sigma_ext_tilde^2 + 2n sigma_ext^2
+  sigma_0     <= W sqrt(sigma_ecd^2 + sigma_ext^2/3),        n = W
+
+lambda is quoted for a Gaussian smudge at decryption failure 2^-30 with a
+SINGLE flooder. See the caveat below.
+
+--------------------------------------------------------------------------
+ 1.  N=2^13, 32-bit commitments, d=1, W=n=2^11        log(QP)=209, 128.5 bits
+       LogQ = [49 49]      (98)
+       LogP = [56 55]     (111)
+       logDelta = 52       scale = 2*Delta*W = 2^64
+       sigma_0 = 2^20.79   lambda = 36.74
+
+ 2.  N=2^13, 64-bit commitments, d=2, W=n=2^12        log(QP)=209, 128.5 bits
+       LogQ = [33 33 33 32] (131)
+       LogP = [39 39]        (78)
+       logDelta = 53       scale = 2^66
+       sigma_0 = 2^23.42   lambda = 36.11
+
+ 3.  N=2^14, 128-bit commitments, d=1, W=n=2^14       log(QP)=416, 128.0 bits
+       LogQ = [50 50 50 50] (200)
+       LogP = [54 54 54 54] (216)
+       logDelta = 56       scale = 2^71
+       sigma_0 = 2^24.77   lambda = 39.76
+--------------------------------------------------------------------------
+
+Set 2 trades the gadget for modulus: d=2 lets P sit near sqrt(Q), so Q reaches
+131 bits within the same budget -- which is what a 64-bit commitment needs --
+at the cost of a noisier external product. Set 3 gets everything from the ring.
+
+## The scale ceiling must be checked exactly
+
+scale = 2*Delta*W is the largest power of two with
+
+    |h|_inf * scale + scale/2 <= Q/2.
+
+Reading that off log2(Q) - 1 - log2(|h|_inf) is wrong at the boundary: for set 1
+Q falls 2^69.2 short of 2^98, so 2^65 overflows Q/2 by 2^67.8 and only 2^64
+fits. The error is invisible to a float log2 (both print as 2^65.0000) and
+costs, or silently steals, a full bit of lambda.
+
+## Caveat, to settle next
+
+lambda above assumes one party adds the flooding noise. Fig. 1 has each j in
+gamma run PartDec with its own E_j: security is per share, but correctness must
+cover the sum. For |gamma| independent flooders that costs log2(|gamma|) for a
+uniform smudge (hard bound |gamma|*B_flood) and 0.5*log2(|gamma|) for a Gaussian
+one. At |gamma|=32 both land near lambda = 35.5 for set 1. Uniform smudging is
+the original AJL+12 Lemma 2.1 and gains 2.6 bits at |gamma|=1, but that gain is
+gone by |gamma|=32.

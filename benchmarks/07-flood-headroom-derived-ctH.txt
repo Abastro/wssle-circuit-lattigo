@@ -1,0 +1,87 @@
+N=2^13, n=W=2048, PKE, 32-bit commitments, lambda=40, derived ct_H
+(ct_W public, ct_ecd = theta*(ct_W - pG), ct_H = Enc(h) (x) ct_ecd)
+
+Measured: max |coefficient| of the residual after Elect + Decrypt, i.e. an
+empirical B (roughly 6 sigma), one sample per split, all 8192 coefficients.
+
+  Q=2x52  P=53+52   logQ=103 logP=105   B=2^27.50
+  Q=51+50 P=54+53   logQ=101 logP=107   B=2^24.31
+  Q=50+49 P=55+54   logQ= 99 logP=109   B=2^17.32
+  Q=49+48 P=56+55   logQ= 97 logP=111   B=2^16.52
+
+Requirement, with a flat lambda (no union bound over released coefficients):
+
+  sigma_flood = 2^lambda * B
+  scale 2*Delta*W > 2 * beta_f * sigma_flood,  beta_f = 6
+  q > 2 * |h|_inf * scale
+
+  log q >= 1 + 32 + 1 + log2(6) + 40 + log B = 76.58 + log B
+
+  split            logQ   req    slack   needed logDelta
+  Q103/P105         103  104.1    -1.1        59
+  Q101/P107         101  100.9    +0.1        56
+  Q99 /P109          99   93.9    +5.1        49
+  Q97 /P111          97   93.1    +3.9        48
+
+At dnum=1 the decomposition term scales as (q/p)^2 while the budget log(qp)
+is fixed near 208, so moving a bit from q to p buys about two bits of noise.
+That pays until the noise reaches its floor, which it has by Q99/P109; past
+that, shrinking q only costs room. Q99/P109 is the optimum of this sweep.
+
+Noise cost of deriving ct_H, same parameters (Q103/P105), TestWSSLE ctOut:
+
+  n=W=1024   before 14.6 bits at scale 2^34   after 10.3 bits at scale 2^35
+             B = 2^19.4                       B = 2^24.7      (+5.3 bits)
+  n=W=2048   before 14.1 bits at scale 2^35   after  8.6 bits at scale 2^36
+             B = 2^20.9                       B = 2^27.4      (+6.5 bits)
+
+Predicted +0.5*log2(W/2) = +5.0 bits from ||theta||_2 = sqrt(W); the rest is
+the 4*W*sigma_rlwe^2 term and single-sample spread.
+
+## How produced
+
+Throwaway TestFloodHeadroom (deleted after running), building rlwe.Parameters
+directly for each split and running Register/Aggregate/Elect at n=W=2048.
+The "before" rows are TestWSSLE on the pre-derivation code (git stash).
+
+## Caveat
+
+The requirement above charges a flat lambda=40. A per-coefficient statistical
+distance argument would also charge log2(N) + log2(|gamma|) + log2(#elections)
+for everything released under one key -- 38 bits at N=2^13, a 32-party
+committee and 2^20 elections. Sample-extracting ct_out to LWE before PartDec
+removes the log2(N)=13 of that. None of the splits above has that much slack.
+
+## End-to-end confirmation at Q99/P109
+
+Throwaway TestFloodEndToEnd (deleted after running): full circuit at
+n=W=2048, LogQ=[50,49], LogP=[55,54], logDelta=49, then a uniform smudge
+added to ct_out's b-component before decryption.
+
+  scale 2*Delta*W = 2^61      half-scale (rounding budget) = 2^60
+  sigma_flood = 2^40 * B = 2^57.32       6*sigma_flood = 2^59.90
+
+Flooded uniformly on [-2^59.90, +2^59.90] -- strictly harsher than the
+Gaussian, which puts almost no mass at its 6-sigma bound. The elected
+commitment still decodes correctly. lambda=40 fits, with the ~5 bits of
+log q slack left over allowing roughly lambda=45 before the split has to
+move again.
+
+## Shipped parameters (semi-honest, lambda=40)
+
+LogQ=[50,49] (99), LogP=[55,54] (109), logDelta=50, dnum=1.
+
+  sigma_circ  = 2^14.74
+  B           = 8.77 * sigma_circ = 2^17.87   (tail 2^-41 over the 2^18
+                scalars one decryption releases: N=8192 coefficients x 32
+                shares -- the smudging bound is capped by this, not by
+                B/B_flood, so 6 sigma would only give 2^-10.9)
+  sigma_flood = 2^40 * B = 2^57.87
+  2*Delta*W   = 2^62, budget 8.77 sigma_flood -> failure 2^-58.9
+  required logQ = 1 + 32 + 62 = 95, have 99, slack +4
+
+logDelta=49 would give failure 2^-16.4; the integer step to 50 jumps to
+2^-58.9, so nothing between is reachable. Confirmed end to end at n=W=2048
+with a discrete Gaussian smudge at sigma_flood added to ct_out's phase.
+
+Timings are unchanged from 08-bench: same N, same 2+2 prime split, dnum=1.

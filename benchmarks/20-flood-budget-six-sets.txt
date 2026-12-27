@@ -1,0 +1,58 @@
+Flooding budget of all six sets (A, B, C at s = 64; ALow, BLow, CLow at s = 40), single-uniform
+flooding, m = 32, relative-trace layout, 2^-64 failure. Supersedes 12.
+Code: 8d9b2d9e (the run started with those changes uncommitted; the commit is that same tree). Intel Xeon Gold 6542Y.
+Command: go test ./examples/wssle-rgsw/ -run '^TestFloodingBudget$' -count=1 -v   (raw output)
+
+=== RUN   TestFloodingBudget
+=== RUN   TestFloodingBudget/A
+    budget_test.go:138:   sigma_rlwe = 2^2.21  sigma_ext = 2^2.21  sigma_ext_tilde = 2^2.21  (measured)
+    budget_test.go:140:   cross-check: closed-form sigma_ext_tilde = 2^2.21 (D = 2.158e-29)
+    budget_test.go:154:   sigma_ecd = 2^10.61  trace key switching = 2^15.42
+    budget_test.go:52: sigma_0 = 2^15.42  beta = 9.155 (2^-64 over C = 1)  beta*sigma_0 = 2^18.61  stored B = 2^19 (+0.39 bits)
+    budget_test.go:63: m = 32, s = 64, F = 2^83: m*F + B = 2^88.00 against S/2 = 2^106, headroom +18.00 bits
+    budget_test.go:75: ceiling ok: MaxFragment - 2^128 = 2^110.31
+=== RUN   TestFloodingBudget/B
+    budget_test.go:138:   sigma_rlwe = 2^2.21  sigma_ext = 2^2.44  sigma_ext_tilde = 2^7.96  (measured)
+    budget_test.go:140:   cross-check: closed-form sigma_ext_tilde = 2^8.75 (D = 45.18)
+    budget_test.go:154:   sigma_ecd = 2^13.96  trace key switching = 2^13.64
+    budget_test.go:52: sigma_0 = 2^14.32  beta = 9.230 (2^-64 over C = 2)  beta*sigma_0 = 2^17.52  stored B = 2^18 (+0.48 bits)
+    budget_test.go:63: m = 32, s = 64, F = 2^82: m*F + B = 2^87.00 against S/2 = 2^93, headroom +6.00 bits
+    budget_test.go:75: ceiling ok: MaxFragment - 2^64 = 2^64.23
+=== RUN   TestFloodingBudget/C
+    budget_test.go:138:   sigma_rlwe = 2^2.21  sigma_ext = 2^2.32  sigma_ext_tilde = 2^7.41  (measured)
+    budget_test.go:140:   cross-check: closed-form sigma_ext_tilde = 2^7.39 (D = 13.68)
+    budget_test.go:154:   sigma_ecd = 2^12.91  trace key switching = 2^12.52
+    budget_test.go:52: sigma_0 = 2^13.24  beta = 9.304 (2^-64 over C = 4)  beta*sigma_0 = 2^16.46  stored B = 2^17 (+0.54 bits)
+    budget_test.go:63: m = 32, s = 64, F = 2^81: m*F + B = 2^86.00 against S/2 = 2^97, headroom +11.00 bits
+    budget_test.go:75: ceiling ok: MaxFragment - 2^32 = 2^32.00
+=== RUN   TestFloodingBudget/ALow
+    budget_test.go:138:   sigma_rlwe = 2^2.21  sigma_ext = 2^2.21  sigma_ext_tilde = 2^3.14  (measured)
+    budget_test.go:140:   cross-check: closed-form sigma_ext_tilde = 2^3.95 (D = 0.01336)
+    budget_test.go:154:   sigma_ecd = 2^10.84  trace key switching = 2^15.42
+    budget_test.go:52: sigma_0 = 2^15.42  beta = 9.155 (2^-64 over C = 1)  beta*sigma_0 = 2^18.62  stored B = 2^19 (+0.38 bits)
+    budget_test.go:63: m = 32, s = 40, F = 2^59: m*F + B = 2^64.00 against S/2 = 2^70, headroom +6.00 bits
+    budget_test.go:75: ceiling ok: MaxFragment - 2^128 = 2^99.51
+=== RUN   TestFloodingBudget/BLow
+    budget_test.go:138:   sigma_rlwe = 2^2.21  sigma_ext = 2^2.22  sigma_ext_tilde = 2^5.06  (measured)
+    budget_test.go:140:   cross-check: closed-form sigma_ext_tilde = 2^5.89 (D = 0.855)
+    budget_test.go:154:   sigma_ecd = 2^11.14  trace key switching = 2^13.42
+    budget_test.go:52: sigma_0 = 2^13.45  beta = 9.230 (2^-64 over C = 2)  beta*sigma_0 = 2^16.66  stored B = 2^17 (+0.34 bits)
+    budget_test.go:63: m = 32, s = 40, F = 2^57: m*F + B = 2^62.00 against S/2 = 2^65, headroom +3.00 bits
+    budget_test.go:75: ceiling ok: MaxFragment - 2^64 = 2^50.25
+=== RUN   TestFloodingBudget/CLow
+    budget_test.go:138:   sigma_rlwe = 2^2.21  sigma_ext = 2^2.22  sigma_ext_tilde = 2^4.99  (measured)
+    budget_test.go:140:   cross-check: closed-form sigma_ext_tilde = 2^4.90 (D = 0.4275)
+    budget_test.go:154:   sigma_ecd = 2^10.58  trace key switching = 2^12.42
+    budget_test.go:52: sigma_0 = 2^12.48  beta = 9.304 (2^-64 over C = 4)  beta*sigma_0 = 2^15.69  stored B = 2^16 (+0.31 bits)
+    budget_test.go:63: m = 32, s = 40, F = 2^56: m*F + B = 2^61.00 against S/2 = 2^63, headroom +2.00 bits
+    budget_test.go:75: ceiling ok: MaxFragment - 2^32 = 2^32.00
+--- PASS: TestFloodingBudget (370.57s)
+    --- PASS: TestFloodingBudget/A (100.22s)
+    --- PASS: TestFloodingBudget/B (79.64s)
+    --- PASS: TestFloodingBudget/C (44.93s)
+    --- PASS: TestFloodingBudget/ALow (73.94s)
+    --- PASS: TestFloodingBudget/BLow (44.82s)
+    --- PASS: TestFloodingBudget/CLow (27.02s)
+PASS
+ok  	github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw	370.584s
+budget exit 0

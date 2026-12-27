@@ -1,0 +1,318 @@
+# ringo-snark submission/pastel/cmd (Reg = RLWE ct_H + RGSW ct_R register proof, DDec = threshold decryption share proof), sets A, B, C x 10 runs each; pinned.
+# A: -params 0 = rank 2^14, gadLen 2, fragments 1, logDelta 106, logFlood 83, PQ zp416, Q zp236
+# B: -params 1 = rank 2^13, gadLen 4, fragments 2, logDelta 93,  logFlood 82, PQ zp210, Q zp159
+# C: -params 2 = rank 2^13, gadLen 2, fragments 4, logDelta 97,  logFlood 81, PQ zp209, Q zp132
+# Proof Size is JindoParams.Size() (analytic commitment + proof estimate), not a serialized proof
+# references/ringo-snark is untracked (gitignored, not its own repo); pastel source md5:
+#   fbd63782542309c278c3a818a8b61b1d  submission/pastel/entitites.go
+#   b495b2241c291f991175531bb22de880  submission/pastel/keygen.go
+#   9702e629e1595d644ddbb42892951854  submission/pastel/cmd/main.go
+# outer repo commit ce565ccd
+# go version go1.26.2 linux/amd64
+# cpu: INTEL(R) XEON(R) GOLD 6542Y
+# binary built with go build, run as: GOMAXPROCS=1 taskset -c 10 pastel -params P ; each run is a fresh process
+# core 10, hyperthread siblings 10,58, THP always [madvise] never
+# governor powersave, no_turbo 0
+# load average at start: 0.65 1.27 1.01; started 2026-09-24T21:50:06+09:00
+# one untimed warm-up run of set A before the first measurement
+## set A run 1  (2026-09-24T21:50:21+09:00, load 0.87)
+Reg Prove: 9.285155933s
+Reg Verify: 332.020244ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.636076421s
+DDec Verify: 83.127559ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.95 s, user 10.55 s, sys 1.39 s, maxrss 3145320 KiB, exit 0
+## set A run 2  (2026-09-24T21:50:33+09:00, load 1.04)
+Reg Prove: 9.218729113s
+Reg Verify: 334.666497ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.636889438s
+DDec Verify: 82.783963ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.85 s, user 10.49 s, sys 1.35 s, maxrss 3142020 KiB, exit 0
+## set A run 3  (2026-09-24T21:50:45+09:00, load 1.04)
+Reg Prove: 9.332765195s
+Reg Verify: 331.705627ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.631781358s
+DDec Verify: 82.447873ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.91 s, user 10.55 s, sys 1.35 s, maxrss 3142572 KiB, exit 0
+## set A run 4  (2026-09-24T21:50:57+09:00, load 1.03)
+Reg Prove: 9.393101064s
+Reg Verify: 333.157909ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.7214159s
+DDec Verify: 82.74439ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 12.13 s, user 10.82 s, sys 1.30 s, maxrss 3149672 KiB, exit 0
+## set A run 5  (2026-09-24T21:51:09+09:00, load 1.02)
+Reg Prove: 9.063458636s
+Reg Verify: 332.518682ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.638654427s
+DDec Verify: 82.771055ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.70 s, user 10.55 s, sys 1.15 s, maxrss 3149804 KiB, exit 0
+## set A run 6  (2026-09-24T21:51:20+09:00, load 1.10)
+Reg Prove: 9.110410216s
+Reg Verify: 331.561743ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.695864094s
+DDec Verify: 78.695345ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.77 s, user 10.49 s, sys 1.27 s, maxrss 3080168 KiB, exit 0
+## set A run 7  (2026-09-24T21:51:32+09:00, load 1.23)
+Reg Prove: 9.175941985s
+Reg Verify: 331.406964ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.643744917s
+DDec Verify: 82.394861ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.75 s, user 10.39 s, sys 1.36 s, maxrss 3144136 KiB, exit 0
+## set A run 8  (2026-09-24T21:51:44+09:00, load 1.27)
+Reg Prove: 9.143318826s
+Reg Verify: 331.531692ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.644063593s
+DDec Verify: 82.650384ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.77 s, user 10.38 s, sys 1.39 s, maxrss 3142156 KiB, exit 0
+## set A run 9  (2026-09-24T21:51:56+09:00, load 1.30)
+Reg Prove: 9.170903271s
+Reg Verify: 331.631909ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.797582859s
+DDec Verify: 83.231743ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.97 s, user 10.52 s, sys 1.44 s, maxrss 3149500 KiB, exit 0
+## set A run 10  (2026-09-24T21:52:08+09:00, load 1.24)
+Reg Prove: 9.179599792s
+Reg Verify: 331.922102ms
+Reg Verify Result: true
+Reg Proof Size 2.3139059514645597 MiB
+DDec Prove: 1.643051516s
+DDec Verify: 82.628623ms
+DDec Verify Result: true
+DDec Proof Size: 1.1694698788814755 MiB
+# wall 11.85 s, user 10.51 s, sys 1.33 s, maxrss 3150768 KiB, exit 0
+## set B run 1  (2026-09-24T21:52:20+09:00, load 1.20)
+Reg Prove: 4.43293049s
+Reg Verify: 164.141553ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 638.176227ms
+DDec Verify: 43.184132ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.64 s, user 5.03 s, sys 0.61 s, maxrss 1450744 KiB, exit 0
+## set B run 2  (2026-09-24T21:52:25+09:00, load 1.26)
+Reg Prove: 4.442833882s
+Reg Verify: 165.92685ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 599.007566ms
+DDec Verify: 38.835384ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.57 s, user 4.87 s, sys 0.70 s, maxrss 1515404 KiB, exit 0
+## set B run 3  (2026-09-24T21:52:31+09:00, load 1.24)
+Reg Prove: 4.561276613s
+Reg Verify: 166.04717ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 580.033794ms
+DDec Verify: 38.797841ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.60 s, user 5.02 s, sys 0.58 s, maxrss 1516968 KiB, exit 0
+## set B run 4  (2026-09-24T21:52:36+09:00, load 1.43)
+Reg Prove: 4.449980687s
+Reg Verify: 166.199103ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 578.153865ms
+DDec Verify: 38.738402ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.54 s, user 4.90 s, sys 0.63 s, maxrss 1516540 KiB, exit 0
+## set B run 5  (2026-09-24T21:52:42+09:00, load 1.40)
+Reg Prove: 4.46951322s
+Reg Verify: 164.889423ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 575.043548ms
+DDec Verify: 38.792147ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.49 s, user 4.85 s, sys 0.64 s, maxrss 1521384 KiB, exit 0
+## set B run 6  (2026-09-24T21:52:48+09:00, load 1.37)
+Reg Prove: 4.348686064s
+Reg Verify: 165.76648ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 673.887231ms
+DDec Verify: 44.179769ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.49 s, user 4.93 s, sys 0.56 s, maxrss 1395956 KiB, exit 0
+## set B run 7  (2026-09-24T21:52:53+09:00, load 1.34)
+Reg Prove: 4.421905628s
+Reg Verify: 164.211638ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 577.799985ms
+DDec Verify: 38.67183ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.56 s, user 4.96 s, sys 0.59 s, maxrss 1515788 KiB, exit 0
+## set B run 8  (2026-09-24T21:52:59+09:00, load 1.31)
+Reg Prove: 4.390514231s
+Reg Verify: 164.876293ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 581.669402ms
+DDec Verify: 39.202181ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.47 s, user 4.93 s, sys 0.53 s, maxrss 1515264 KiB, exit 0
+## set B run 9  (2026-09-24T21:53:04+09:00, load 1.36)
+Reg Prove: 4.407466952s
+Reg Verify: 166.767016ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 578.736884ms
+DDec Verify: 38.673991ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.48 s, user 4.79 s, sys 0.68 s, maxrss 1515704 KiB, exit 0
+## set B run 10  (2026-09-24T21:53:10+09:00, load 1.34)
+Reg Prove: 4.321203079s
+Reg Verify: 191.569521ms
+Reg Verify Result: true
+Reg Proof Size 2.742201827264971 MiB
+DDec Prove: 609.370819ms
+DDec Verify: 43.452139ms
+DDec Verify Result: true
+DDec Proof Size: 0.8423004671459909 MiB
+# wall 5.53 s, user 4.95 s, sys 0.57 s, maxrss 1267300 KiB, exit 0
+## set C run 1  (2026-09-24T21:53:15+09:00, load 1.39)
+Reg Prove: 2.53885631s
+Reg Verify: 114.053813ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 595.122687ms
+DDec Verify: 39.764825ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.50 s, user 3.05 s, sys 0.44 s, maxrss 971552 KiB, exit 0
+## set C run 2  (2026-09-24T21:53:19+09:00, load 1.36)
+Reg Prove: 2.547665104s
+Reg Verify: 113.925482ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 593.316212ms
+DDec Verify: 39.406157ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.55 s, user 3.13 s, sys 0.42 s, maxrss 972692 KiB, exit 0
+## set C run 3  (2026-09-24T21:53:22+09:00, load 1.57)
+Reg Prove: 2.518921292s
+Reg Verify: 114.249462ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 620.784632ms
+DDec Verify: 42.878013ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.58 s, user 3.21 s, sys 0.37 s, maxrss 959316 KiB, exit 0
+## set C run 4  (2026-09-24T21:53:26+09:00, load 1.57)
+Reg Prove: 2.5150228s
+Reg Verify: 114.544185ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 637.424017ms
+DDec Verify: 39.819581ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.54 s, user 3.08 s, sys 0.46 s, maxrss 973856 KiB, exit 0
+## set C run 5  (2026-09-24T21:53:29+09:00, load 1.52)
+Reg Prove: 2.519356908s
+Reg Verify: 114.580489ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 590.987414ms
+DDec Verify: 39.89714ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.56 s, user 3.08 s, sys 0.48 s, maxrss 971596 KiB, exit 0
+## set C run 6  (2026-09-24T21:53:33+09:00, load 1.48)
+Reg Prove: 2.520522863s
+Reg Verify: 114.549456ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 591.128786ms
+DDec Verify: 39.351013ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.52 s, user 3.12 s, sys 0.40 s, maxrss 973120 KiB, exit 0
+## set C run 7  (2026-09-24T21:53:36+09:00, load 1.52)
+Reg Prove: 2.514939746s
+Reg Verify: 114.389556ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 614.042816ms
+DDec Verify: 39.479777ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.57 s, user 3.15 s, sys 0.42 s, maxrss 956800 KiB, exit 0
+## set C run 8  (2026-09-24T21:53:40+09:00, load 1.52)
+Reg Prove: 2.561210884s
+Reg Verify: 116.809569ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 589.085859ms
+DDec Verify: 39.633738ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.56 s, user 3.15 s, sys 0.40 s, maxrss 965356 KiB, exit 0
+## set C run 9  (2026-09-24T21:53:44+09:00, load 1.48)
+Reg Prove: 2.46816562s
+Reg Verify: 114.542461ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 618.455544ms
+DDec Verify: 42.740873ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.46 s, user 3.05 s, sys 0.41 s, maxrss 904856 KiB, exit 0
+## set C run 10  (2026-09-24T21:53:47+09:00, load 1.52)
+Reg Prove: 2.526480211s
+Reg Verify: 114.134182ms
+Reg Verify Result: true
+Reg Proof Size 1.7862645704890543 MiB
+DDec Prove: 599.96856ms
+DDec Verify: 39.974051ms
+DDec Verify Result: true
+DDec Proof Size: 0.8218664589339275 MiB
+# wall 3.57 s, user 3.15 s, sys 0.41 s, maxrss 943572 KiB, exit 0
+# finished 2026-09-24T21:53:51+09:00

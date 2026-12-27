@@ -1,0 +1,94 @@
+Correctness: 10 full elections per parameter set, decrypted by the key committee.
+Code as committed in a2861dd3 ("Threshold decryption"); the run predates the commit,
+which changed only benchmark_test.go after it. Intel Xeon Gold 6542Y.
+Command: go test ./examples/wssle-rgsw/ -run TestWSSLE -count=1 -v   (533 s)
+
+Each trial: fresh keys, weights, registrations and randomness; n = 2048 parties sharing
+the set's W equally; 128-bit commitments at the top of the range, split into C
+fragments of H bits (A 1x128, B 2x64, C 4x32). ct_out is decrypted by the m = 32
+committee members (PartialDecrypt, two uniform floods per coefficient on [-F, F],
+F = 2^51), combined and rounded; the result is checked exactly against the plain-Go
+reference. Separately, under the whole key (test oracle only), every fragment is
+checked exactly with a common sign and every other coefficient is checked to round
+to zero, so ct_out reveals nothing beyond the winner's fragments.
+
+"eval error" is the evaluation error alone (whole-key decryption); "with flooding" is
+the error the committee's rounding actually faces. Margins are against S/2.
+
+Condensed from the raw 4.5 MB -v log: the 61445 per-party ct_R registration
+checks (registerAll, each a pass/fail assertion) are summarized in one line below, and
+the parallel-output "=== RUN/CONT/NAME/PAUSE" markers are dropped after attributing each
+summary line to its trial. Everything else is verbatim.
+
+ct_R registration checks: 61445, all passed, decode precision 57.7 .. 65.5 bits.
+
+Per-trial summaries:
+TestWSSLE/5_parties:       elected party 3 of 5: eval error 2^15.50 (margin 47.5 bits), with flooding 2^53.87 (margin 9.1 bits)
+TestWSSLE/A/trial0:        elected party 640 of 2048: eval error 2^13.71 (margin 56.3 bits), with flooding 2^52.21 (margin 17.8 bits)
+TestWSSLE/A/trial1:        elected party 1104 of 2048: eval error 2^13.89 (margin 56.1 bits), with flooding 2^52.75 (margin 17.3 bits)
+TestWSSLE/A/trial2:        elected party 1538 of 2048: eval error 2^15.88 (margin 54.1 bits), with flooding 2^52.97 (margin 17.0 bits)
+TestWSSLE/A/trial3:        elected party 1416 of 2048: eval error 2^14.99 (margin 55.0 bits), with flooding 2^53.60 (margin 16.4 bits)
+TestWSSLE/A/trial4:        elected party 2045 of 2048: eval error 2^16.35 (margin 53.6 bits), with flooding 2^53.65 (margin 16.4 bits)
+TestWSSLE/A/trial5:        elected party 1586 of 2048: eval error 2^14.57 (margin 55.4 bits), with flooding 2^52.72 (margin 17.3 bits)
+TestWSSLE/A/trial6:        elected party 1588 of 2048: eval error 2^12.94 (margin 57.1 bits), with flooding 2^52.28 (margin 17.7 bits)
+TestWSSLE/A/trial7:        elected party 751 of 2048: eval error 2^14.88 (margin 55.1 bits), with flooding 2^51.38 (margin 18.6 bits)
+TestWSSLE/A/trial8:        elected party 989 of 2048: eval error 2^12.91 (margin 57.1 bits), with flooding 2^52.49 (margin 17.5 bits)
+TestWSSLE/A/trial9:        elected party 1304 of 2048: eval error 2^8.77 (margin 61.2 bits), with flooding 2^52.48 (margin 17.5 bits)
+TestWSSLE/B/trial0:        elected party 672 of 2048: eval error 2^14.26 (margin 50.7 bits), with flooding 2^52.05 (margin 12.9 bits)
+TestWSSLE/B/trial1:        elected party 1931 of 2048: eval error 2^13.98 (margin 51.0 bits), with flooding 2^54.07 (margin 10.9 bits)
+TestWSSLE/B/trial2:        elected party 598 of 2048: eval error 2^15.54 (margin 49.5 bits), with flooding 2^53.34 (margin 11.7 bits)
+TestWSSLE/B/trial3:        elected party 1210 of 2048: eval error 2^14.23 (margin 50.8 bits), with flooding 2^51.49 (margin 13.5 bits)
+TestWSSLE/B/trial4:        elected party 1727 of 2048: eval error 2^13.62 (margin 51.4 bits), with flooding 2^54.67 (margin 10.3 bits)
+TestWSSLE/B/trial5:        elected party 1775 of 2048: eval error 2^14.94 (margin 50.1 bits), with flooding 2^53.87 (margin 11.1 bits)
+TestWSSLE/B/trial6:        elected party 329 of 2048: eval error 2^15.20 (margin 49.8 bits), with flooding 2^53.08 (margin 11.9 bits)
+TestWSSLE/B/trial7:        elected party 1216 of 2048: eval error 2^15.54 (margin 49.5 bits), with flooding 2^53.03 (margin 12.0 bits)
+TestWSSLE/B/trial8:        elected party 389 of 2048: eval error 2^11.73 (margin 53.3 bits), with flooding 2^53.47 (margin 11.5 bits)
+TestWSSLE/B/trial9:        elected party 391 of 2048: eval error 2^11.27 (margin 53.7 bits), with flooding 2^51.06 (margin 13.9 bits)
+TestWSSLE/C/trial0:        elected party 22 of 2048: eval error 2^15.27 (margin 47.7 bits), with flooding 2^54.07 (margin 8.9 bits)
+TestWSSLE/C/trial1:        elected party 223 of 2048: eval error 2^13.68 (margin 49.3 bits), with flooding 2^52.81 (margin 10.2 bits)
+TestWSSLE/C/trial2:        elected party 507 of 2048: eval error 2^14.40 (margin 48.6 bits), with flooding 2^53.57 (margin 9.4 bits)
+TestWSSLE/C/trial3:        elected party 495 of 2048: eval error 2^14.26 (margin 48.7 bits), with flooding 2^53.53 (margin 9.5 bits)
+TestWSSLE/C/trial4:        elected party 1082 of 2048: eval error 2^14.19 (margin 48.8 bits), with flooding 2^52.77 (margin 10.2 bits)
+TestWSSLE/C/trial5:        elected party 790 of 2048: eval error 2^14.95 (margin 48.0 bits), with flooding 2^54.10 (margin 8.9 bits)
+TestWSSLE/C/trial6:        elected party 1227 of 2048: eval error 2^14.56 (margin 48.4 bits), with flooding 2^53.12 (margin 9.9 bits)
+TestWSSLE/C/trial7:        elected party 56 of 2048: eval error 2^14.37 (margin 48.6 bits), with flooding 2^54.40 (margin 8.6 bits)
+TestWSSLE/C/trial8:        elected party 896 of 2048: eval error 2^14.88 (margin 48.1 bits), with flooding 2^53.94 (margin 9.1 bits)
+TestWSSLE/C/trial9:        elected party 1916 of 2048: eval error 2^15.30 (margin 47.7 bits), with flooding 2^53.92 (margin 9.1 bits)
+
+--- PASS: TestWSSLE (510.02s)
+    --- PASS: TestWSSLE/5_parties (0.66s)
+    --- PASS: TestWSSLE/A (0.01s)
+        --- PASS: TestWSSLE/A/trial6 (284.12s)
+        --- PASS: TestWSSLE/A/trial9 (286.69s)
+        --- PASS: TestWSSLE/A/trial8 (287.19s)
+        --- PASS: TestWSSLE/A/trial3 (287.52s)
+        --- PASS: TestWSSLE/A/trial2 (288.29s)
+        --- PASS: TestWSSLE/A/trial4 (288.39s)
+        --- PASS: TestWSSLE/A/trial1 (288.81s)
+        --- PASS: TestWSSLE/A/trial0 (289.70s)
+        --- PASS: TestWSSLE/A/trial5 (291.41s)
+        --- PASS: TestWSSLE/A/trial7 (291.68s)
+    --- PASS: TestWSSLE/B (0.01s)
+        --- PASS: TestWSSLE/B/trial8 (151.24s)
+        --- PASS: TestWSSLE/B/trial7 (152.44s)
+        --- PASS: TestWSSLE/B/trial2 (152.61s)
+        --- PASS: TestWSSLE/B/trial0 (152.71s)
+        --- PASS: TestWSSLE/B/trial6 (152.76s)
+        --- PASS: TestWSSLE/B/trial1 (153.78s)
+        --- PASS: TestWSSLE/B/trial9 (153.81s)
+        --- PASS: TestWSSLE/B/trial5 (153.87s)
+        --- PASS: TestWSSLE/B/trial4 (153.98s)
+        --- PASS: TestWSSLE/B/trial3 (156.41s)
+    --- PASS: TestWSSLE/C (0.00s)
+        --- PASS: TestWSSLE/C/trial7 (57.33s)
+        --- PASS: TestWSSLE/C/trial5 (57.80s)
+        --- PASS: TestWSSLE/C/trial1 (58.03s)
+        --- PASS: TestWSSLE/C/trial2 (58.74s)
+        --- PASS: TestWSSLE/C/trial6 (58.95s)
+        --- PASS: TestWSSLE/C/trial0 (59.14s)
+        --- PASS: TestWSSLE/C/trial3 (59.26s)
+        --- PASS: TestWSSLE/C/trial8 (59.34s)
+        --- PASS: TestWSSLE/C/trial4 (59.72s)
+        --- PASS: TestWSSLE/C/trial9 (61.25s)
+PASS
+ok  	github.com/tuneinsight/lattigo/v6/examples/wssle-rgsw	533.315s
